@@ -1,0 +1,21 @@
+---
+- name: Check SNMPv3 configuration
+  ansible.netcommon.network_resource:
+    config: "{{ snmp_server }}"   
+    os_name: "{{ hostvars[inventory_hostname]['ansible_network_os'] }}"
+    name: snmp_server
+    state: "{{ state }}"
+  register: snmp_diff
+  check_mode: "{{ check_mode }}"
+
+- ansible.utils.fact_diff:
+    before: "{{ snmp_diff.before }}"
+    after: "{{ hostvars[inventory_hostname]['snmp_server'] }}"
+  diff: "{{ diffs }}"
+  delegate_to: localhost
+  when: diffs == true
+
+
+
+
+

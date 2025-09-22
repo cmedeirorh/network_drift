@@ -1,0 +1,19 @@
+---
+- name: Check NTP configuration
+  ansible.netcommon.network_resource:
+    config: "{{ ntp_global }}"   
+    os_name: "{{ hostvars[inventory_hostname]['ansible_network_os'] }}"
+    name: ntp_global
+    state: "{{ state }}"
+  register: ntp_diff
+  check_mode: "{{ check_mode }}"
+
+- ansible.utils.fact_diff:
+    before: "{{ ntp_diff.before }}"
+    after: "{{ hostvars[inventory_hostname]['ntp_global'] }}"
+  diff: "{{ diffs }}"
+  delegate_to: localhost
+  when: diffs == true
+
+
+
