@@ -1,6 +1,6 @@
 ---
 - name: Drift Check for Router settings
-  hosts: drift_routers
+  hosts: all
   gather_facts: false
   vars:
    resource: 
@@ -15,4 +15,4 @@
         name: "roles/{{ role_item }}"
       loop: "{{ resource }}"
       loop_control:
-        loop_var: role_item
+        loop_var: role_item 
