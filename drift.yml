@@ -5,9 +5,9 @@
   vars:
    resource: 
     - logging_global
-    - ntp_global
-    - snmp_server
-    - interfaces
+    # - ntp_global
+    # - snmp_server
+    # - interfaces
 
   tasks:
     - name: Run Drift Roles

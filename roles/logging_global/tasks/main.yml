@@ -8,14 +8,14 @@
   register: logging_diff
   check_mode: "{{ check_mode }}"
 
-# - name: Display Drift Results
-#   ansible.builtin.debug:
-#     var: logging_diff.results
+- name: Display Drift Results
+  ansible.builtin.debug:
+    var: logging_diff.results
 
-- ansible.utils.fact_diff:
-    before: "{{ logging_diff.before }}"
-    after: "{{ hostvars[inventory_hostname]['logging_global'] }}"
-  diff: "{{ diffs }}"
-  delegate_to: localhost
-  when: diffs == true
+# - ansible.utils.fact_diff:
+#     before: "{{ logging_diff.before }}"
+#     after: "{{ hostvars[inventory_hostname]['logging_global'] }}"
+#   diff: "{{ diffs }}"
+#   delegate_to: localhost
+#   when: diffs == true
 ...
