@@ -1,0 +1,23 @@
+---
+- name: Drift Check for Router settings
+  hosts: all
+  gather_facts: false
+  vars:
+   resource: 
+    - logging_global
+    - ntp_global
+    - snmp_server
+    - interfaces
+
+  tasks:
+    - name: Run Drift Roles
+      register: drift_results
+      ansible.builtin.include_role:
+        name: "roles/{{ role_item }}"
+      loop: "{{ resource }}"
+      loop_control:
+        loop_var: role_item 
+
+    - name: Display Drift Results
+      ansible.builtin.debug:
+        var: drift_results.results
