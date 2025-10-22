@@ -14,3 +14,8 @@
   diff: "{{ diffs }}"
   delegate_to: localhost
   when: diffs == true
+
+- name: if ntp_global drift found, open a servicenow ticket
+  ansible.builtin.debug:
+    msg: "NTP Global configuration drift detected on {{ inventory_hostname }}. Please investigate."
+  when: ntp_diff.changed and create_servicenow_tickets | bool

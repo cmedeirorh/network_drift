@@ -7,7 +7,6 @@
      - logging_global
      - ntp_global
      - snmp_server
-    #  - interfaces
 
   tasks:
     - name: Run Drift Roles
@@ -15,4 +14,4 @@
         name: "roles/{{ role_item }}"
       loop: "{{ resource }}"
       loop_control:
-        loop_var: role_item 
+        loop_var: role_item
