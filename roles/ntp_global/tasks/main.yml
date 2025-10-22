@@ -19,6 +19,8 @@
   ansible.builtin.debug:
     msg: "NTP Global configuration drift detected on {{ inventory_hostname }}. Please investigate. A Servicenow ticket will be created AND there will be hell to pay! The AAP job is is {{ tower_job_id }}"
   when: ntp_diff.changed
+  tag:
+    - ntp_drift_alert
 
 - name: create servicenow ticket for ntp_global drift
   servicenow.itsm.incident:
@@ -29,4 +31,6 @@
     urgency: medium
     impact: medium
   when: ntp_diff.changed
+  tag:
+    - ntp_drift_alert
   delegate_to: localhost
