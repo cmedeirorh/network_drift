@@ -1,6 +1,6 @@
 ---
 - name: Drift Check for Router settings
-  hosts: all
+  hosts: cisco
   gather_facts: false
   vars:
    resource: 
