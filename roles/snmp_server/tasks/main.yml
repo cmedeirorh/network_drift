@@ -1,7 +1,7 @@
 ---
 - name: Check SNMPv3 configuration
   ansible.netcommon.network_resource:
-    config: "{{ snmp_server }}"   
+    config: "{{ hostvars[inventory_hostname]['snmp_server'] }}"   
     os_name: "{{ hostvars[inventory_hostname]['ansible_network_os'] }}"
     name: snmp_server
     state: "{{ state }}"

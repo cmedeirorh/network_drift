@@ -1,7 +1,7 @@
 ---
 - name: Check NTP configuration
   ansible.netcommon.network_resource:
-    config: "{{ ntp_global }}"   
+    config: "{{ hostvars[inventory_hostname]['ntp_global'] }}"   
     os_name: "{{ hostvars[inventory_hostname]['ansible_network_os'] }}"
     name: ntp_global
     state: "{{ state }}"
@@ -14,6 +14,3 @@
   diff: "{{ diffs }}"
   delegate_to: localhost
   when: diffs == true
-
-
-
