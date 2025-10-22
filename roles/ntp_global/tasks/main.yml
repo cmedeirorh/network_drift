@@ -17,8 +17,8 @@
 
 - name: if ntp_global drift found, open a servicenow ticket
   ansible.builtin.debug:
-    msg: "NTP Global configuration drift detected on {{ inventory_hostname }}. Please investigate."
-  when: ntp_diff.changed and create_servicenow_tickets | bool
+    msg: "NTP Global configuration drift detected on {{ inventory_hostname }}. Please investigate. A Servicenow ticket will be created AND there will be hell to pay!"
+  when: ntp_diff.changed
 
 - name: create servicenow ticket for ntp_global drift
   servicenow.itsm.incident:
@@ -28,5 +28,5 @@
       description: "The NTP Global configuration on device {{ inventory_hostname }} has drifted from the desired state. Please investigate and remediate as necessary."
       urgency: 2
       impact: 2
-  when: ntp_diff.changed and create_servicenow_tickets | bool
+  when: ntp_diff.changed
   delegate_to: localhost
