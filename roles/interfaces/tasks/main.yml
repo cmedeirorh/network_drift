@@ -2,7 +2,7 @@
 - name: Check Interfaces configuration
   ansible.netcommon.network_resource:
     config: "{{ interfaces }}"   
-    os_name: "{{ hostvars[inventory_hostname] ['cisco_ios'] }}"
+    os_name: "{{ hostvars[inventory_hostname] ['ansible_network_os'] }}"
     name: interfaces
     state: "{{ state }}"
   register: interfaces_diff
