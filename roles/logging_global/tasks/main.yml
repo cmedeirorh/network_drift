@@ -7,6 +7,10 @@
     state: gathered
   register: logging_current
 
+- name: add debug info about current logging config
+  ansible.builtin.debug:
+    var: logging_current
+
 - name: Render desired logging config (from vars) without changing device
   ansible.netcommon.network_resource:
     name: logging_global
@@ -14,6 +18,10 @@
     state: rendered
     config: "{{ logging_global }}"
   register: logging_desired
+
+- name: add debug info about desired logging config
+  ansible.builtin.debug:
+    var: logging_desired
 
 - name: Show diff between current and desired (structured diff)
   ansible.utils.fact_diff:
