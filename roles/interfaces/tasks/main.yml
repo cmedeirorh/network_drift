@@ -1,21 +1,20 @@
-# roles/logging_global/tasks/main.yml
 ---
-- name: Compute proposed change (no device change)
-  check_mode: true
+- name: Check Interfaces configuration
   ansible.netcommon.network_resource:
-    name: logging_global
-    os_name: "{{ ansible_network_os }}"
-    state: merged
-    config: "{{ logging_global }}"
-  register: logging_diff
+    config: "{{ interfaces }}"   
+    os_name: "{{ hostvars[inventory_hostname] ['ansible_network_os'] }}"
+    name: interfaces
+    state: "{{ state }}"
+  register: interfaces_diff
+  check_mode: "{{ check_mode }}"
 
-- name: Diff only when before/after exist
-  ansible.utils.fact_diff:
-    before: "{{ logging_diff.before }}"
-    after:  "{{ logging_diff.after }}"
-  diff: "{{ diffs | default(true) }}"
+- ansible.utils.fact_diff:
+    before: "{{ interfaces_diff }}" # Removed .before at the end
+    after: "{{ hostvars[inventory_hostname]['interfaces'] }}"
+  diff: "{{ diffs }}"
   delegate_to: localhost
-  when:
-    - logging_diff.before is defined
-    - logging_diff.after  is defined
-  register: drift_results
+  when: diffs == true
+
+
+ 
+
