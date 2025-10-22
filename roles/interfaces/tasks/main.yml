@@ -1,7 +1,7 @@
 ---
 - name: Check Interfaces configuration
   ansible.netcommon.network_resource:
-    config: "{{ interfac }}"   
+    config: "{{ hostvars[inventory_hostname]['interfaces'] }}"
     os_name: "{{ hostvars[inventory_hostname] ['ansible_network_os'] }}"
     name: interfaces
     state: "{{ state }}"
