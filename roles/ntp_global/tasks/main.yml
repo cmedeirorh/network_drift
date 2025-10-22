@@ -22,7 +22,7 @@
 
 - name: create servicenow ticket for ntp_global drift
   servicenow.itsm.incident:
-    caller: "ansible_drift_bot"
+    caller: "ansible_user"
     state: new
     short_description: "NTP Global configuration drift detected on {{ inventory_hostname }}"
     description: "The NTP Global configuration on device {{ inventory_hostname }} has drifted from the desired state. Please investigate and remediate as necessary. The AAP job is is {{ tower_job_id }}" 
