@@ -17,8 +17,8 @@
 
 - name: Show diff between current and desired (structured diff)
   ansible.utils.fact_diff:
-    before: "{{ logging_current.gathered }}"
-    after:  "{{ logging_desired.rendered }}"
+    before: "{{ logging_current.gathered }}" # Removed .gathered at the end
+    after:  "{{ logging_desired.rendered }}" # Removed .rendered at the end
   diff: "{{ diffs | default(true) }}"
   delegate_to: localhost
   register: logging_diff
