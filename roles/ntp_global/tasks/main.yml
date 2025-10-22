@@ -22,11 +22,10 @@
 
 - name: create servicenow ticket for ntp_global drift
   servicenow.itsm.incident:
-    state: present
-    data:
-      short_description: "NTP Global configuration drift detected on {{ inventory_hostname }}"
-      description: "The NTP Global configuration on device {{ inventory_hostname }} has drifted from the desired state. Please investigate and remediate as necessary."
-      urgency: 2
-      impact: 2
+    state: new
+    short_description: "NTP Global configuration drift detected on {{ inventory_hostname }}"
+    description: "The NTP Global configuration on device {{ inventory_hostname }} has drifted from the desired state. Please investigate and remediate as necessary."
+    urgency: 2
+    impact: 2
   when: ntp_diff.changed
   delegate_to: localhost
