@@ -1,0 +1,4 @@
+- project_name: Network Drift
+  description: 
+  organization: Network
+  scm_url: https://gitlab.com/mlowcher/network_drift.git

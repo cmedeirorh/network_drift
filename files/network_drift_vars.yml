@@ -1,0 +1,26 @@
+---
+drift: 
+- template_name: Drift detect
+  organization: Default
+  inventory: 'Workshop Inventory'
+  project: network_drift
+  playbook: drift.yml
+  extra_vars: 
+    check_mode: true
+    state: overridden  
+    diffs: true
+  credentials: 
+    - 'Workshop Credential'
+    - ServiceNOW
+
+- template_name: Push Config
+  organization: Default
+  inventory: 'Workshop Inventory'
+  project: network_drift
+  playbook: Push_Config.yml
+  extra_vars: 
+    check_mode: false
+    state: overridden 
+    diffs: false 
+  credentials: 
+    - 'Workshop Credential'

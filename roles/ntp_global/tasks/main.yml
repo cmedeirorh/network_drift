@@ -34,3 +34,16 @@
   tags:
     - ntp_drift_alert
   delegate_to: localhost
+
+- name: Updating Servicenow incident...
+  servicenow.itsm.incident:
+    caller: "service.ansible"
+    state: resolved
+    short_description: "NTP Global configuration on {{ inventory_hostname }} is now compliant"
+    description: "The NTP Global configuration on device {{ inventory_hostname }} has been remediated and is now compliant with the desired state. The following commands were issued to remediate the config. The AAP job is {{ tower_job_id }}" 
+    urgency: medium
+    impact: medium
+  when: check_mode == false
+  tags:
+    - snow_update
+  delegate_to: localhost

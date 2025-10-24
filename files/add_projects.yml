@@ -1,0 +1,23 @@
+---
+- name: Adding a project
+  hosts: localhost
+  gather_facts: true
+  vars_files:
+    - ./projects_vars.yml
+
+  tasks:
+
+    - name: Add project
+      ansible.controller.project:
+        name: "{{ item.project_name }}"
+        controller_host: "{{ controller_ip }}"
+        description: "{{ item.description }}"
+        organization: "{{ item.organization }}"
+        scm_type: "git"
+        scm_url: "{{ item.scm_url }}"
+        scm_update_on_launch: false
+        state: present
+        validate_certs: false
+      loop: "{{ projects }}"
+...
+
