@@ -6,8 +6,8 @@
    resource: 
      - interfaces
      - logging_global
-     - ntp_global
-     - snmp_server
+    #  - ntp_global
+    #  - snmp_server
 
   tasks:
     - name: Run Drift Roles
