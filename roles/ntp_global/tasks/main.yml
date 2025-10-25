@@ -42,7 +42,7 @@
 
 - name: Print created NTP incident ticket number
   ansible.builtin.debug:
-    msg: "Created  drift incident ticket number is {{ create_ntp_incident.task_effective_number }}"
+    var: create_ntp_incident
   when: ntp_diff.changed
   tags:
     - ntp_drift_alert
