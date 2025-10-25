@@ -8,7 +8,7 @@
       register: result
       servicenow.itsm.api_info:
         resource: incident
-        sysparm_query: numberSTARTSWITH{{ ticket_number }}
+        sysparm_query: numberSTARTSWITH{{ ntp_incident_ticket_number }} # changed ticket_number to ntp_incident_ticket_number.
 
     - name: Print the result
       ansible.builtin.debug:
