@@ -4,10 +4,10 @@
   gather_facts: false
   vars:
    resource: 
+     - interfaces
      - logging_global
      - ntp_global
      - snmp_server
-     - update_incident
 
   tasks:
     - name: Run Drift Roles
