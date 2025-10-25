@@ -46,3 +46,10 @@
   when: ntp_diff.changed
   tags:
     - ntp_drift_alert
+
+- name: Set NTP incident ticket number statement
+  set_fact:
+    ntp_incident_ticket_number: "{{ create_ntp_incident.record.task_effective_number }}"
+  when: ntp_diff.changed
+  tags:
+    - ntp_drift_alert
