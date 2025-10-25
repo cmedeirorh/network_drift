@@ -27,6 +27,7 @@
     - ntp_drift_alert
 
 - name: create servicenow ticket for ntp_global drift
+  register: create_ntp_incident 
   servicenow.itsm.incident:
     caller: "service.ansible"
     state: new
@@ -38,3 +39,10 @@
   tags:
     - ntp_drift_alert
   delegate_to: localhost
+
+- name: Print created NTP incident ticket number
+  ansible.builtin.debug:
+    msg: "Created NTP Global drift incident ticket number is {{ create_ntp_incident.number }}"
+  when: ntp_diff.changed
+  tags:
+    - ntp_drift_alert
