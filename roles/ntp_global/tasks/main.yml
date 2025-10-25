@@ -21,7 +21,7 @@
 
 - name: if ntp_global drift found, open a servicenow ticket
   ansible.builtin.debug:
-    msg: "NTP Global configuration drift detected on {{ inventory_hostname }}. Please investigate. Servicenow ticket {{ create_incident_ticket }} has been created AND there will be hell to pay! The AAP job is is {{ tower_job_id }}"
+    msg: "NTP Global configuration drift detected on {{ inventory_hostname }}. Please investigate. Servicenow ticket has been created AND there will be hell to pay! The AAP job is is {{ tower_job_id }}"
   when: ntp_diff.changed
   tags:
     - ntp_drift_alert
