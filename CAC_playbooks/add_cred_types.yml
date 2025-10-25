@@ -4,7 +4,7 @@
   connection: local
   gather_facts: false
   vars_files:
-    - ../files/cred_types_vars.yml
+    - ./files/cred_types_vars.yml
 
   tasks:
     - name: creating custom cred_type
