@@ -4,7 +4,7 @@
   gather_facts: false
   vars:
    resource: 
-     - interfaces
+    #  - interfaces
      - logging_global
      - ntp_global
      - snmp_server
