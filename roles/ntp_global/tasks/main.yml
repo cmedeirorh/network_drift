@@ -9,7 +9,7 @@
   check_mode: "{{ check_mode }}"
 
 - ansible.utils.fact_diff:
-    before: "{{ ntp_diff.before }}"
+    before: "{{ ntp_diff }}"
     after: "{{ hostvars[inventory_hostname]['ntp_global'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
