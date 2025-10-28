@@ -18,9 +18,15 @@
         loop_var: role_item
 
     - name: Update incident
+      register: update_incident_result
       ansible.builtin.include_role:
         name: "roles/update_incident"
       vars:
         ntp_incident_ticket_number: "{{ create_ntp_incident.number }}"
       when: create_ntp_incident is defined and create_ntp_incident.changed
+
+    - name: Print Update Incident Result
+      ansible.builtin.debug:
+        var: update_incident_result
+      when: update_incident_result is defined
 ...
