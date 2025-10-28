@@ -37,7 +37,7 @@ Example Playbook
 
   roles:
 
-    - role: update_requested_item
+    - role: update_incident
 ```
 License
 -------

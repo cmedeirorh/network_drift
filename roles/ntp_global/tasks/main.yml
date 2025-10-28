@@ -10,7 +10,7 @@
 
 - name: Display Drift Results
   ansible.builtin.debug:
-    msg: "This should have the ticket number {{ ntp_diff }}"  # ntp_diff.results
+    var: ntp_diff  # ntp_diff.results
 
 - ansible.utils.fact_diff:
     before: "{{ ntp_diff.before }}"
