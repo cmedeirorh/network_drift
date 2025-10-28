@@ -40,6 +40,13 @@
     - ntp_drift_alert
   delegate_to: localhost
 
+- name: Print ntp incident results #Print created NTP incident ticket
+  ansible.builtin.debug:
+    var: create_ntp_incident
+  when: ntp_diff.changed
+  tags:
+    - ntp_drift_alert
+
 - name: Print created NTP incident ticket number
   ansible.builtin.debug:
     msg: "The incident ticket number is {{ create_ntp_incident.record.sys_id }}"
