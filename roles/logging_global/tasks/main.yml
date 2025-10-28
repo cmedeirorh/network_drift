@@ -8,9 +8,9 @@
   register: logging_diff
   check_mode: "{{ check_mode }}"
 
-- name: Display Drift Results
-  ansible.builtin.debug:
-    var: logging_diff  # logging_diff.results
+# - name: Display Drift Results
+#   ansible.builtin.debug:
+#     var: logging_diff  # logging_diff.results
 
 - ansible.utils.fact_diff:
     before: "{{ logging_diff.before }}"
