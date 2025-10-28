@@ -8,9 +8,9 @@
   register: ntp_diff
   check_mode: "{{ check_mode }}"
 
-- name: Display Drift Results
-  ansible.builtin.debug:
-    var: ntp_diff  # ntp_diff.results
+# - name: Display Drift Results
+#   ansible.builtin.debug:
+#     var: ntp_diff  # ntp_diff.results
 
 - ansible.utils.fact_diff:
     before: "{{ ntp_diff.before }}"
