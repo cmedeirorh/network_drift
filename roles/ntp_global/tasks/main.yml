@@ -55,7 +55,7 @@
     - ntp_drift_alert
 
 - name: Set NTP incident ticket number stat
-  set_stat:
+  ansible.builtin.set_stats:
     ntp_incident_ticket_number: "{{ create_ntp_incident.record.number }}"
   when: ntp_diff.changed
   tags:
