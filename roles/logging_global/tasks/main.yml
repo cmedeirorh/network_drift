@@ -10,7 +10,7 @@
 
 - name: Display Drift Results
   ansible.builtin.debug:
-    var: logging_diff.results
+    var: logging_diff  # logging_diff.results
 
 - ansible.utils.fact_diff:
     before: "{{ logging_diff.before }}"
