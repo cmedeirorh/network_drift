@@ -35,6 +35,8 @@
     description: "The NTP Global configuration on device {{ inventory_hostname }} has drifted from the desired state. Please investigate and remediate as necessary. The AAP job is is {{ tower_job_id }}" 
     urgency: medium
     impact: medium
+    other:
+      assignment_group: "Ansible West Tigers"
   when: ntp_diff.changed
   tags:
     - ntp_drift_alert
