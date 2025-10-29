@@ -1,13 +1,15 @@
 ---
-update_requested_item_comments: |-
-  Uh-Oh something broke.
+update_incident_close_notes: |-
+  The following command was run to resolve the issue.
 
-  ServiceNow incident number: {{ create_incident_ticket }}
+  ServiceNow incident number: {{ ntp_incident_ticket_number }}
 
-  Ansible Job ID: {{ vm_my_job_id }}
+  Ansible Job ID: {{ tower_job_id }}
 
-  Message: {{ vm_my_error }}
-update_requested_item_state: 4
+update_incident_incident_state: 6
+
+
+update_incident_close_code: "Solved Remotely (Permanently)"
 #
 # Variable set at the workflow template
 # ticket_number: ''
