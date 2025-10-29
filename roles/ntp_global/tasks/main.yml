@@ -42,7 +42,7 @@
     - ntp_drift_alert
   delegate_to: localhost
 
-- name: Print ntp incident results #Print created NTP incident ticket
+- name: Print ntp incident results
   ansible.builtin.debug:
     var: create_ntp_incident
   when: ntp_diff.changed
@@ -64,12 +64,3 @@
   when: ntp_diff.changed
   tags:
     - ntp_drift_alert
-
-# - name: Set NTP incident ticket number statement
-#   set_fact:
-#     ntp_incident_ticket_sys_id is: "{{ create_ntp_incident.record.sys_id }}"
-#   when: ntp_diff.changed
-#   tags:
-#     - ntp_drift_alert
-# #
-# Commented out the above as not needed - using numberSTARTSWITH in update_incident role instead.
