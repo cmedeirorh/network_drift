@@ -17,6 +17,11 @@
       loop_control:
         loop_var: role_item
 
+    - name: Print NTP Diff
+      ansible.builtin.debug:
+        var: ntp_diff.commands
+      when: ntp_diff is defined
+
     - name: Update incident
       register: update_incident_result
       ansible.builtin.include_role:
