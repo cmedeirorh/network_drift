@@ -29,4 +29,5 @@
       ansible.builtin.debug:
         var: update_incident_result
       # when: update_incident_result is defined
+      
 ...
