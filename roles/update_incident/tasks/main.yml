@@ -8,7 +8,7 @@
       register: result
       servicenow.itsm.api_info:
         resource: incident
-        sysparm_query: numberSTARTSWITH{{ ntp_incident_ticket_number }} # changed ticket_number to ntp_incident_ticket_number.
+        sysparm_query: numberSTARTSWITH{{ ntp_incident_ticket_number }} 
 
     - name: Print the result
       ansible.builtin.debug:
@@ -20,9 +20,9 @@
         resource: incident
         sys_id: "{{ result.record[0].sys_id }}"
         data:
-          request_state: "{{ update_requested_item_state | default(omit) }}"
-          comments: "{{ update_requested_item_comments }}"
-          state: "{{ update_requested_item_state }}"
+          close_code: "{{ update_incident_close_code | default(omit) }}"
+          close_notes: "{{ update_incident_close_notes | default(omit) }}"
+          incident_state: "{{ update_incident_incident_state | default(omit) }}"
 
     - name: Print out hostvars
       ansible.builtin.debug:
