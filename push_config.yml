@@ -20,10 +20,10 @@
     - name: Print NTP Diff
       ansible.builtin.debug:
         var: ntp_diff.commands
-      when: ntp_diff is defined
+      when: ntp_diff.commands != []
 
     - name: Update incident
-      when: ntp_diff is defined
+      when: ntp_diff.commands != []
       register: update_incident_result
       ansible.builtin.include_role:
         name: "roles/update_incident"
