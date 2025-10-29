@@ -23,12 +23,13 @@
       when: ntp_diff is defined
 
     - name: Update incident
+      when: ntp_diff is defined
       register: update_incident_result
       ansible.builtin.include_role:
         name: "roles/update_incident"
       vars:
         ntp_incident_ticket_number: "{{ create_ntp_incident.number }}"
-      # when: create_ntp_incident is defined and create_ntp_incident.changed
+       #when: create_ntp_incident is defined and create_ntp_incident.changed
 
     - name: Print Update Incident Result
       ansible.builtin.debug:
