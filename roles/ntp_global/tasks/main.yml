@@ -56,7 +56,9 @@
 
 - name: Set NTP incident ticket number stat
   ansible.builtin.set_stats:
+    data:
     ntp_incident_ticket_number: "{{ create_ntp_incident.record.number }}"
+    per_host: false   # optional: make it a single stat for the whole play
   when: ntp_diff.changed
   tags:
     - ntp_drift_alert
