@@ -24,7 +24,7 @@
     msg: "NTP Global configuration drift detected on {{ inventory_hostname }}. Please investigate. Servicenow incident ticket has been created AND there will be hell to pay! The AAP job is is {{ tower_job_id }}"
   when: ntp_diff.changed
   tags:
-    - ntp_drift_alert
+    - drift_alert
 
 - name: create servicenow ticket for ntp_global drift
   register: create_ntp_incident 
@@ -39,7 +39,7 @@
       assignment_group: "Ansible West Tigers"
   when: ntp_diff.changed
   tags:
-    - ntp_drift_alert
+    - drift_alert
   delegate_to: localhost
 
 - name: Print ntp incident results
@@ -47,14 +47,14 @@
     var: create_ntp_incident
   when: ntp_diff.changed
   tags:
-    - ntp_drift_alert
+    - drift_alert
 
 - name: Print created NTP incident ticket number
   ansible.builtin.debug:
     msg: "The incident ticket number is {{ create_ntp_incident.record.number }}"
   when: ntp_diff.changed
   tags:
-    - ntp_drift_alert
+    - drift_alert
 
 - name: Set NTP incident ticket number stat
   ansible.builtin.set_stats:
@@ -63,4 +63,4 @@
       per_host: false   # optional: make it a single stat for the whole play
   when: ntp_diff.changed
   tags:
-    - ntp_drift_alert
+    - drift_alert
