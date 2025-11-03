@@ -14,7 +14,7 @@
 
 - ansible.utils.fact_diff:
     before: "{{ snmp_diff.before }}"
-    after: "{{ hostvars[inventory_hostname]['snmp-server'] }}"
+    after: "{{ hostvars[inventory_hostname]['snmp_server'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
   when: diffs == true
