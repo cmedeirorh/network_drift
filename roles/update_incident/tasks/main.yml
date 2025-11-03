@@ -11,7 +11,7 @@
     #     sysparm_query: numberSTARTSWITH{{ ntp_incident_ticket_number or logging_incident_ticket_number or snmp_incident_ticket_number }} 
 
     - name: Retrieve requested item incident sysid for each ticket
-      register: incident_results
+      register: result
       servicenow.itsm.api_info:
         resource: incident
         sysparm_query: "numberSTARTSWITH{{ item }}"
