@@ -59,7 +59,7 @@
 - name: Set Logging Global incident ticket number stat
   ansible.builtin.set_stats:
     data:
-      logging_incident_ticket_number: "{{ create_incident_incident.record.number }}"
+      logging_incident_ticket_number: "{{ create_ntp_incident.record.number }}"
       per_host: false   # optional: make it a single stat for the whole play
   when: logging_global_diff.changed
   tags:
