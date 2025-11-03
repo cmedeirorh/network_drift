@@ -26,8 +26,8 @@
       register: update_incident_result
       ansible.builtin.include_role:
         name: "roles/update_incident"
-      vars:
-        ntp_incident_ticket_number: "{{ create_ntp_incident.number }}"
+      # vars:
+      #   ntp_incident_ticket_number: "{{ create_ntp_incident.number }}"
 
     - name: Print Update Incident Result
       ansible.builtin.debug:
