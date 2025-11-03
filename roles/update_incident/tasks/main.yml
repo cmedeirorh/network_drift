@@ -14,13 +14,13 @@
       register: result
       servicenow.itsm.api_info:
         resource: incident
-        sysparm_query: "numberSTARTSWITH{{ item }}"
-      loop:
-        - "{{ ntp_incident_ticket_number }}"
-        - "{{ logging_incident_ticket_number }}"
-        - "{{ snmp_incident_ticket_number }}"
-      loop_control:
-        label: "{{ item }}"
+        sysparm_query: "numberSTARTSWITH{{ ntp_incident_ticket_number }}"
+      # loop:
+      #   - "{{ ntp_incident_ticket_number }}"
+      #   - "{{ logging_incident_ticket_number }}"
+      #   - "{{ snmp_incident_ticket_number }}"
+      # loop_control:
+      #   label: "{{ item }}"
 
 
     - name: Print the result
