@@ -42,12 +42,12 @@
     - drift_alert
   delegate_to: localhost
 
-- name: Print ntp incident results
-  ansible.builtin.debug:
-    var: create_ntp_incident
-  when: ntp_diff.changed
-  tags:
-    - drift_alert
+# - name: Print ntp incident results
+#   ansible.builtin.debug:
+#     var: create_ntp_incident
+#   when: ntp_diff.changed
+#   tags:
+#     - drift_alert
 
 - name: Print created NTP incident ticket number
   ansible.builtin.debug:

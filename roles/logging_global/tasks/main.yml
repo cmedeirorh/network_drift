@@ -42,12 +42,12 @@
     - drift_alert
   delegate_to: localhost
 
-- name: Print logging_global incident results
-  ansible.builtin.debug:
-    var: create_logging_incident
-  when: logging_global_diff.changed
-  tags:
-    - drift_alert
+# - name: Print logging_global incident results
+#   ansible.builtin.debug:
+#     var: create_logging_incident
+#   when: logging_global_diff.changed
+#   tags:
+#     - drift_alert
 
 - name: Print created logging_global incident ticket number
   ansible.builtin.debug:

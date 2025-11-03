@@ -42,12 +42,12 @@
     - drift_alert
   delegate_to: localhost
 
-- name: Print snmp incident results
-  ansible.builtin.debug:
-    var: create_snmp_incident
-  when: snmp_diff.changed
-  tags:
-    - drift_alert
+# - name: Print snmp incident results
+#   ansible.builtin.debug:
+#     var: create_snmp_incident
+#   when: snmp_diff.changed
+#   tags:
+#     - drift_alert
 
 - name: Print created snmp incident ticket number
   ansible.builtin.debug:
