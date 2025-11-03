@@ -22,7 +22,7 @@
     #   when: ntp_diff.commands != []
 
     - name: Update incident
-      when: ntp_diff.commands != [] or logging_global_diff.commands != [] or snmp-server_diff.commands != []
+      when: ntp_diff.commands != [] or logging_global_diff.commands != [] or snmp_server_diff.commands != []
       register: update_incident_result
       ansible.builtin.include_role:
         name: "roles/update_incident"
