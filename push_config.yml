@@ -22,7 +22,9 @@
       ansible.builtin.include_role:
         name: "roles/update_incident"
       vars:
-        incident_ticket_number: "{{ hostvars['localhost']['ntp_incident_ticket_number'] }}"
+        # incident_ticket_number: "{{ hostvars['localhost']['ntp_incident_ticket_number'] }}"
+        # Need to pass in the incident sys_id instead of looking it up again
+        incident_sys_id: "{{ hostvars['localhost']['ntp_incident_sys_id']
 
     - name: Update incident for global logging
       when: logging_global_diff.commands != []
