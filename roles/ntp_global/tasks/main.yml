@@ -56,7 +56,7 @@
   tags:
     - drift_alert
 
-- name: Set NTP incident ticket number stat and sys_id:
+- name: Set NTP incident ticket number stat and sys_id
   ansible.builtin.set_stats:
     data:
       ntp_incident_ticket_number: "{{ create_ntp_incident.record.number }}"
