@@ -18,7 +18,7 @@
       servicenow.itsm.api:
         action: patch
         resource: incident
-        sys_id: "{{ result.record[0].sys_id }}"
+        sys_id: "{{ result.record.sys_id }}" #"{{ result.record[0].sys_id }}"
         data:
           close_code: "{{ update_incident_close_code | default(omit) }}"
           close_notes: "{{ update_incident_close_notes | default(omit) }}"
