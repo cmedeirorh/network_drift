@@ -4,24 +4,11 @@
     - always
   block:
 
-    # - name: Retrieve requested item incident sysid
-    #   register: result
-    #   servicenow.itsm.api_info:
-    #     resource: incident
-    #     sysparm_query: numberSTARTSWITH{{ ntp_incident_ticket_number or logging_incident_ticket_number or snmp_incident_ticket_number }} 
-
     - name: Retrieve requested item incident sysid for each ticket
       register: result
       servicenow.itsm.api_info:
         resource: incident
-        sysparm_query: "numberSTARTSWITH{{ ntp_incident_ticket_number }}"
-      # loop:
-      #   - "{{ ntp_incident_ticket_number }}"
-      #   - "{{ logging_incident_ticket_number }}"
-      #   - "{{ snmp_incident_ticket_number }}"
-      # loop_control:
-      #   label: "{{ item }}"
-
+        sysparm_query: "numberSTARTSWITH{{ incident_ticket_number }}"
 
     - name: Print the result
       ansible.builtin.debug:

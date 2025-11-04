@@ -60,6 +60,7 @@
   ansible.builtin.set_stats:
     data:
       snmp_incident_ticket_number: "{{ create_snmp_incident.record.number }}"
+      snmp_incident_sys_id: "{{ create_snmp_incident.record.sys_id }}"
       per_host: false   # optional: make it a single stat for the whole play
   when: snmp_diff.changed
   tags:

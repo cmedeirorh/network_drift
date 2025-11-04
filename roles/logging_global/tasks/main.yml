@@ -60,6 +60,7 @@
   ansible.builtin.set_stats:
     data:
       logging_incident_ticket_number: "{{ create_logging_incident.record.number }}"
+      logging_incident_sys_id: "{{ create_logging_incident.record.sys_id }}"
       per_host: false   # optional: make it a single stat for the whole play
   when: logging_global_diff.changed
   tags:
