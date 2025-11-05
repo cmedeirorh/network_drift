@@ -8,7 +8,7 @@
       register: result
       servicenow.itsm.api_info:
         resource: incident
-        sysparm_query: "numberSTARTSWITH{{ incident_ticket_number }}"
+        sysparm_query: "numberSTARTSWITH{{ ntp_incident_ticket_number }}"
         # ntp_incident_ticket_number worked! But I need it to be incident_ticket_number
 
     - name: Print the result

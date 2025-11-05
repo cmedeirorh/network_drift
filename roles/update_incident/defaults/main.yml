@@ -2,7 +2,7 @@
 update_incident_close_notes: |-
   The following command was run to resolve the issue: {{ ntp_diff.commands }}
 
-  ServiceNow incident number: {{ incident_ticket_number }}
+  ServiceNow incident number: {{ ntp_incident_ticket_number }}
 
   Ansible Job ID: {{ tower_job_id }}
 
