@@ -60,8 +60,8 @@
   register: ntp_incident_stats
   ansible.builtin.set_stats:
     data:
-      incident_ticket_number: "{{ create_ntp_incident.record.number }}"
-      incident_sys_id: "{{ create_ntp_incident.record.sys_id }}"
+      ntp_incident_ticket_number: "{{ create_ntp_incident.record.number }}"
+      ntp_incident_sys_id: "{{ create_ntp_incident.record.sys_id }}"
       per_host: false   # optional: make it a single stat for the whole play
   when: ntp_diff.changed
   tags:
