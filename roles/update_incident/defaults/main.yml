@@ -1,6 +1,7 @@
 ---
 update_incident_close_notes: |-
-  The following command was run to resolve the issue: {{ ntp_diff.commands }}
+  The following command was run to resolve the ntp issue: {{ ntp_diff.commands }}
+  #The following command was run to resolve the snmp issue: {{ snmp_diff.commands }}
 
   ServiceNow incident number: {{ ntp_incident_ticket_number }}
 
