@@ -27,7 +27,7 @@
     - drift_alert
 
 - name: create servicenow ticket for ntp_global drift
-  register: create_ntp_incident 
+  register: ntp_incident 
   servicenow.itsm.incident:
     caller: "service.ansible"
     state: new
@@ -44,14 +44,14 @@
 
 # - name: Print ntp incident results
 #   ansible.builtin.debug:
-#     var: create_ntp_incident
+#     var: ntp_incident
 #   when: ntp_diff.changed
 #   tags:
 #     - drift_alert
 
 - name: Print created NTP incident ticket number
   ansible.builtin.debug:
-    msg: "The incident ticket number is {{ create_ntp_incident.record.number }}"
+    msg: "The incident ticket number is {{ ntp_incident.record.number }}"
   when: ntp_diff.changed
   tags:
     - drift_alert
@@ -60,16 +60,43 @@
   register: ntp_incident_stats
   ansible.builtin.set_stats:
     data:
-      ntp_incident_ticket_number: "{{ create_ntp_incident.record.number }}"
-      ntp_incident_sys_id: "{{ create_ntp_incident.record.sys_id }}"
+      ntp_incident_ticket_number: "{{ ntp_incident.record.number }}"
+      ntp_incident_sys_id: "{{ ntp_incident.record.sys_id }}"
       per_host: false   # optional: make it a single stat for the whole play
   when: ntp_diff.changed
   tags:
     - drift_alert
 
-- name: Print NTP incident stats
-  ansible.builtin.debug:
-    var: ntp_incident_stats
-  when: ntp_diff.changed
+# - name: Print NTP incident stats
+#   ansible.builtin.debug:
+#     var: ntp_incident_stats
+#   when: ntp_diff.changed
+#   tags:
+#     - drift_alert
+
+
+- name: Runs when updating an incident
   tags:
-    - drift_alert
+    - always
+  block:
+
+    - name: Retrieve requested item incident sysid for each ticket
+      register: result
+      servicenow.itsm.api_info:
+        resource: incident
+        sysparm_query: "numberSTARTSWITH{{ ntp_incident_ticket_number }}"
+        # ntp_incident_ticket_number worked! But I need it to be incident_ticket_number
+
+    - name: Print the result
+      ansible.builtin.debug:
+        var: result
+
+    - name: Update the incident item work notes and state in ServiceNow
+      servicenow.itsm.api:
+        action: patch
+        resource: incident
+        sys_id: "{{ result.record[0].sys_id }}"
+        data:
+          close_code: "{{ update_incident_close_code | default(omit) }}"
+          close_notes: "{{ update_incident_close_notes | default(omit) }}"
+          incident_state: "{{ update_incident_incident_state | default(omit) }}"

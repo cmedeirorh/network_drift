@@ -27,7 +27,7 @@
     - drift_alert
 
 - name: create servicenow ticket for snmp-server drift
-  register: create_snmp_incident 
+  register: snmp_incident 
   servicenow.itsm.incident:
     caller: "service.ansible"
     state: new
@@ -44,14 +44,14 @@
 
 # - name: Print snmp incident results
 #   ansible.builtin.debug:
-#     var: create_snmp_incident
+#     var: snmp_incident
 #   when: snmp_diff.changed
 #   tags:
 #     - drift_alert
 
 - name: Print created snmp incident ticket number
   ansible.builtin.debug:
-    msg: "The incident ticket number is {{ create_snmp_incident.record.number }}"
+    msg: "The incident ticket number is {{ snmp_incident.record.number }}"
   when: snmp_diff.changed
   tags:
     - drift_alert
@@ -59,9 +59,36 @@
 - name: Set snmp incident ticket number stat
   ansible.builtin.set_stats:
     data:
-      snmp_incident_ticket_number: "{{ create_snmp_incident.record.number }}"
-      snmp_incident_sys_id: "{{ create_snmp_incident.record.sys_id }}"
+      snmp_incident_ticket_number: "{{ snmp_incident.record.number }}"
+      snmp_incident_sys_id: "{{ snmp_incident.record.sys_id }}"
       per_host: false   # optional: make it a single stat for the whole play
   when: snmp_diff.changed
   tags:
     - drift_alert
+
+- name: Runs when updating an incident
+  tags:
+    - always
+  block:
+
+    - name: Retrieve requested item incident sysid for each ticket
+      register: result
+      servicenow.itsm.api_info:
+        resource: incident
+        sysparm_query: "numberSTARTSWITH{{ snmp_incident_ticket_number }}"
+        # ntp_incident_ticket_number worked! But I need it to be incident_ticket_number
+
+    - name: Print the result
+      ansible.builtin.debug:
+        var: result
+
+    - name: Update the incident item work notes and state in ServiceNow
+      servicenow.itsm.api:
+        action: patch
+        resource: incident
+        sys_id: "{{ result.record[0].sys_id }}"
+        data:
+          close_code: "{{ update_incident_close_code | default(omit) }}"
+          close_notes: "{{ update_incident_close_notes | default(omit) }}"
+          incident_state: "{{ update_incident_incident_state | default(omit) }}"
+      when: snmp_diff.changed

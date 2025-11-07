@@ -1,6 +1,0 @@
-ntp_global:
-    servers:
-        - server: "48.46.194.186"
-          key_id: 34
-          prefer: true
-          version: 2
