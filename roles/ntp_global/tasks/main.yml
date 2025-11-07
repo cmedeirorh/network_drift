@@ -58,7 +58,7 @@
 
 - name: Set NTP incident ticket number stat and sys_id
   register: ntp_incident_stats
-  ansible.builtin.set_stats:
+  ansible.builtin.set_facts:
     data:
       ntp_incident_ticket_number: "{{ ntp_incident.record.number }}"
       ntp_incident_sys_id: "{{ ntp_incident.record.sys_id }}"
