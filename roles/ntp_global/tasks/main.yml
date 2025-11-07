@@ -69,7 +69,7 @@
 
 - name: Print NTP incident stats!!!!!!!!!!!!!!!!!!
   ansible.builtin.debug:
-    msg: "The sys_id is {{ ntp_incident_stats.ansible_facts.data.ntp_incident_sys_id }}"
+    msg: "The sys_id is {{ ntp_incident_stats.data.ntp_incident_sys_id }}"
   when: ntp_diff.changed
   tags:
     - drift_alert
@@ -96,7 +96,7 @@
       servicenow.itsm.api:
         action: patch
         resource: incident
-        sys_id:  "{{ ntp_incident_stats.ansible_facts.data.ntp_incident_sys_id }}" #"{{ result.record[0].sys_id }}"
+        sys_id:  "{{ ntp_incident_stats.data.ntp_incident_sys_id }}" #"{{ result.record[0].sys_id }}"
         data:
           close_code: "{{ update_incident_close_code | default(omit) }}"
           close_notes: "{{ update_incident_close_notes | default(omit) }}"
