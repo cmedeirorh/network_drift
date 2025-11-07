@@ -93,6 +93,8 @@
 
     - name: Update the incident item work notes and state in ServiceNow
       when: ntp_diff.changed
+      tags:
+        - patch 
       servicenow.itsm.api:
         action: patch
         resource: incident
