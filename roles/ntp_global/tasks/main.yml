@@ -69,7 +69,7 @@
 
 - name: Print NTP incident stats!!!!!!!!!!!!!!!!!!
   ansible.builtin.debug:
-    msg: "The sys_id is {{ ntp_incident_sys_id }}"
+    msg: "The sys_id is {{ ntp_incident_facts.ntp_incident_sys_id }}"
   when: ntp_diff.changed
   tags:
     - drift_alert
