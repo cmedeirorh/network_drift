@@ -67,6 +67,13 @@
   tags:
     - drift_alert
 
+- name: Print NTP incident stats!!!!!!!!!!!!!!!!!!
+  ansible.builtin.debug:
+    var: ntp_incident_stats
+  when: ntp_diff.changed
+  tags:
+    - drift_alert
+
 - name: Runs when updating an incident
   tags:
     - always
