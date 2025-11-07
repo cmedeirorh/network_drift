@@ -67,17 +67,9 @@
   tags:
     - drift_alert
 
-# - name: Print NTP incident stats
-#   ansible.builtin.debug:
-#     var: ntp_incident_stats
-#   when: ntp_diff.changed
-#   tags:
-#     - drift_alert
-
-
 - name: Runs when updating an incident
   tags:
-    - drift_alert
+    - always
   block:
 
     - name: Retrieve requested item incident sysid for each ticket
@@ -86,7 +78,6 @@
       servicenow.itsm.api_info:
         resource: incident
         sysparm_query: "numberSTARTSWITH{{ ntp_incident_ticket_number }}"
-        # ntp_incident_ticket_number worked! But I need it to be incident_ticket_number
 
     - name: Print the result
       when: ntp_diff.changed

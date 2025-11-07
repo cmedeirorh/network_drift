@@ -57,6 +57,7 @@
     - drift_alert
 
 - name: Set snmp incident ticket number stat
+  register: snmp_incident_stats
   ansible.builtin.set_stats:
     data:
       snmp_incident_ticket_number: "{{ snmp_incident.record.number }}"
@@ -72,17 +73,19 @@
   block:
 
     - name: Retrieve requested item incident sysid for each ticket
+      when: snmp_diff.changed
       register: result
       servicenow.itsm.api_info:
         resource: incident
         sysparm_query: "numberSTARTSWITH{{ snmp_incident_ticket_number }}"
-        # ntp_incident_ticket_number worked! But I need it to be incident_ticket_number
 
     - name: Print the result
+      when: snmp_diff.changed
       ansible.builtin.debug:
         var: result
 
     - name: Update the incident item work notes and state in ServiceNow
+      when: snmp_diff.changed
       servicenow.itsm.api:
         action: patch
         resource: incident
@@ -91,4 +94,3 @@
           close_code: "{{ update_incident_close_code | default(omit) }}"
           close_notes: "{{ update_incident_close_notes | default(omit) }}"
           incident_state: "{{ update_incident_incident_state | default(omit) }}"
-      when: snmp_diff.changed
