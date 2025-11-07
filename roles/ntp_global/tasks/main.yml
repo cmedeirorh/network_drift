@@ -57,8 +57,8 @@
     - drift_alert
 
 - name: Set NTP incident ticket number stat and sys_id
-  register: ntp_incident_facts
-  ansible.builtin.set_fact:
+  register: ntp_incident_stats
+  ansible.builtin.set_stats:
     data:
       ntp_incident_ticket_number: "{{ ntp_incident.record.number }}"
       ntp_incident_sys_id: "{{ ntp_incident.record.sys_id }}"
@@ -67,12 +67,12 @@
   tags:
     - drift_alert
 
-# - name: Print NTP incident stats!!!!!!!!!!!!!!!!!!
-#   ansible.builtin.debug:
-#     msg: "The sys_id is {{ ntp_incident_facts.ansible_facts.data.ntp_incident_sys_id }}"
-#   when: ntp_diff.changed
-#   tags:
-#     - drift_alert
+- name: Print NTP incident stats!!!!!!!!!!!!!!!!!!
+  ansible.builtin.debug:
+    msg: "The sys_id is {{ ntp_incident_stats.ansible_facts.data.ntp_incident_sys_id }}"
+  when: ntp_diff.changed
+  tags:
+    - drift_alert
 
 - name: Runs when updating an incident
   tags:
@@ -96,7 +96,7 @@
       servicenow.itsm.api:
         action: patch
         resource: incident
-        sys_id:  "{{ ntp_incident_facts.ansible_facts.data.ntp_incident_sys_id }}" #"{{ result.record[0].sys_id }}"
+        sys_id:  "{{ ntp_incident_stats.ansible_facts.data.ntp_incident_sys_id }}" #"{{ result.record[0].sys_id }}"
         data:
           close_code: "{{ update_incident_close_code | default(omit) }}"
           close_notes: "{{ update_incident_close_notes | default(omit) }}"
