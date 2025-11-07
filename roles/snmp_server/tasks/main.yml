@@ -67,6 +67,13 @@
   tags:
     - drift_alert
 
+- name: Print SNMP incident stats
+  ansible.builtin.debug:
+    var: snmp_incident_stats
+  when: snmp_diff.changed
+  tags:
+    - drift_alert
+
 - name: Runs when updating an incident
   tags:
     - always
