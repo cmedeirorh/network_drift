@@ -77,10 +77,11 @@
 
 - name: Runs when updating an incident
   tags:
-    - always
+    - drift_alert
   block:
 
     - name: Retrieve requested item incident sysid for each ticket
+      when: ntp_diff.changed
       register: result
       servicenow.itsm.api_info:
         resource: incident
@@ -88,10 +89,12 @@
         # ntp_incident_ticket_number worked! But I need it to be incident_ticket_number
 
     - name: Print the result
+      when: ntp_diff.changed
       ansible.builtin.debug:
         var: result
 
     - name: Update the incident item work notes and state in ServiceNow
+      when: ntp_diff.changed
       servicenow.itsm.api:
         action: patch
         resource: incident
