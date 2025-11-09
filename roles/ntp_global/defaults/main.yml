@@ -15,4 +15,4 @@ update_incident_close_code: "Solved Remotely (Permanently)"
 # ticket_number: ''
 #
 # Credential Types needed for this role
-# ServiceNow ITSM Credential - This is a Custom Credential   
+# ServiceNow ITSM Credential - This is a Custom Credential 
