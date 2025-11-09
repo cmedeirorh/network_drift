@@ -1,9 +1,9 @@
 ---
 - name: Check snmp configuration
   ansible.netcommon.network_resource:
-    config: "{{ hostvars[inventory_hostname]['snmp_global'] }}"   
+    config: "{{ hostvars[inventory_hostname]['snmp'] }}"   
     os_name: "{{ hostvars[inventory_hostname]['ansible_network_os'] }}"
-    name: snmp_global
+    name: snmp
     state: "{{ state }}"
   register: snmp_diff
   check_mode: "{{ check_mode }}"
@@ -14,19 +14,19 @@
 
 - ansible.utils.fact_diff:
     before: "{{ snmp_diff.before }}"
-    after: "{{ hostvars[inventory_hostname]['snmp_global'] }}"
+    after: "{{ hostvars[inventory_hostname]['snmp'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
   when: diffs == true
 
-- name: if snmp_global drift found, open a servicenow ticket
+- name: if snmp drift found, open a servicenow ticket
   ansible.builtin.debug:
     msg: "snmp Global configuration drift detected on {{ inventory_hostname }}. Please investigate. Servicenow incident ticket has been created AND there will be hell to pay! The AAP job is is {{ tower_job_id }}"
   when: snmp_diff.changed
   tags:
     - drift_alert
 
-- name: create servicenow ticket for snmp_global drift
+- name: create servicenow ticket for snmp drift
   register: snmp_incident 
   servicenow.itsm.incident:
     caller: "service.ansible"
