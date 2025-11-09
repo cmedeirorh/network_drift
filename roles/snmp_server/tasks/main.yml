@@ -1,7 +1,7 @@
 ---
 - name: Check snmp configuration
   ansible.netcommon.network_resource:
-    config: "{{ hostvars[inventory_hostname]['snmp'] }}"   
+    config: "{{ hostvars[inventory_hostname]['snmp_server'] }}"   
     os_name: "{{ hostvars[inventory_hostname]['ansible_network_os'] }}"
     name: snmp
     state: "{{ state }}"
@@ -14,7 +14,7 @@
 
 - ansible.utils.fact_diff:
     before: "{{ snmp_diff.before }}"
-    after: "{{ hostvars[inventory_hostname]['snmp'] }}"
+    after: "{{ hostvars[inventory_hostname]['snmp_server'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
   when: diffs == true
