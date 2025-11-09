@@ -1,9 +1,9 @@
 ---
 - name: Check logging_global configuration
   ansible.netcommon.network_resource:
-    config: "{{ hostvars[inventory_hostname]['logging_global_global'] }}"   
+    config: "{{ hostvars[inventory_hostname]['logging_global'] }}"   
     os_name: "{{ hostvars[inventory_hostname]['ansible_network_os'] }}"
-    name: logging_global_global
+    name: logging_global
     state: "{{ state }}"
   register: logging_global_diff
   check_mode: "{{ check_mode }}"
@@ -14,19 +14,19 @@
 
 - ansible.utils.fact_diff:
     before: "{{ logging_global_diff.before }}"
-    after: "{{ hostvars[inventory_hostname]['logging_global_global'] }}"
+    after: "{{ hostvars[inventory_hostname]['logging_global'] }}"
   diff: "{{ diffs }}"
   delegate_to: localhost
   when: diffs == true
 
-- name: if logging_global_global drift found, open a servicenow ticket
+- name: if logging_global drift found, open a servicenow ticket
   ansible.builtin.debug:
     msg: "logging_global Global configuration drift detected on {{ inventory_hostname }}. Please investigate. Servicenow incident ticket has been created AND there will be hell to pay! The AAP job is is {{ tower_job_id }}"
   when: logging_global_diff.changed
   tags:
     - drift_alert
 
-- name: create servicenow ticket for logging_global_global drift
+- name: create servicenow ticket for logging_global drift
   register: logging_global_incident 
   servicenow.itsm.incident:
     caller: "service.ansible"
