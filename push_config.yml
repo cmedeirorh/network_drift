@@ -15,34 +15,4 @@
       loop: "{{ resource }}"
       loop_control:
         loop_var: role_item
-
-    # - name: Update incident for ntp
-    #   when: ntp_diff.commands != []
-    #   register: update_incident_ntp_result
-    #   ansible.builtin.include_role:
-    #     name: "roles/update_incident"
-    #   vars:
-    #     #incident_ticket_number: "{{ hostvars['localhost']['ntp_incident_ticket_number'] }}"
-    #     # Need to pass in the incident sys_id instead of looking it up again
-    #     incident_sys_id: "{{ hostvars['localhost']['ntp_incident_sys_id'] }}"
-
-    # - name: Update incident for global logging
-    #   when: logging_global_diff.commands != []
-    #   register: update_incident_logging_result
-    #   ansible.builtin.include_role:
-    #     name: "roles/update_incident"
-    #   vars:
-    #     incident_ticket_number: "{{ hostvars['localhost']['logging_incident_ticket_number'] }}"
-
-    # - name: Update incident for snmp
-    #   when: snmp_diff.commands != []
-    #   register: update_incident_snmp_result
-    #   ansible.builtin.include_role:
-    #     name: "roles/update_incident"
-    #   vars:
-    #     incident_ticket_number: "{{ hostvars['localhost']['snmp_incident_ticket_number'] }}"
-
-    # - name: Print Update Incident Result
-    #   ansible.builtin.debug:
-    #     var: update_incident_result      
 ...

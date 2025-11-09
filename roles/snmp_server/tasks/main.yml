@@ -92,6 +92,7 @@
     #     var: result
 
     - name: Update the incident item work notes and state in ServiceNow
+      register: update_snmp_incident
       when: snmp_diff.changed
       tags:
         - patch 
@@ -103,3 +104,10 @@
           close_code: "{{ update_incident_close_code | default(omit) }}"
           close_notes: "{{ update_incident_close_notes | default(omit) }}"
           incident_state: "{{ update_incident_incident_state | default(omit) }}"
+
+    - name: Print update_snmp_incident
+      ansible.builtin.debug:
+        var: update_snmp_incident
+      when: snmp_diff.changed
+      tags:
+        - patch
