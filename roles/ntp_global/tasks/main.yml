@@ -106,10 +106,3 @@
           close_code: "{{ update_incident_close_code | default(omit) }}"
           close_notes: "{{ update_incident_close_notes | default(omit) }}"
           incident_state: "{{ update_incident_incident_state | default(omit) }}"
-
-    - name: DM a user with Slack module
-      community.general.slack:
-        token: "{{ slack_bot_token }}"       # xoxb-...
-        channel: "D012ABCDEF0"               # DM channel ID or #channel
-        msg: "Job {{ tower_job_id }} {{ job_status }} — {{ tower_job_url }}"
-      delegate_to: localhost

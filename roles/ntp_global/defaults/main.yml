@@ -10,5 +10,3 @@ update_incident_incident_state: 6
 
 
 update_incident_close_code: "Solved Remotely (Permanently)"
-
-slack_bot_token: "xoxb-123456789012-XXXXXXXXXXXXXXXXXXXXXXXX"
