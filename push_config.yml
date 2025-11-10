@@ -1,5 +1,5 @@
 ---
-- name: Drift Check for Router settings
+- name: Getting ready to apply fixes
   hosts: routers
   gather_facts: false
   vars:
@@ -9,7 +9,7 @@
      - snmp_server
 
   tasks:
-    - name: Run Drift Roles
+    - name: Remediating found drifts
       ansible.builtin.include_role:
         name: "roles/{{ role_item }}"
       loop: "{{ resource }}"
