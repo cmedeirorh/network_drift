@@ -55,6 +55,7 @@
   when: ntp_diff.changed
   tags:
     - drift_alert
+# Prints out the incident ticket number created for NTP drift
 
 - name: Set NTP incident ticket number stat and sys_id
   register: ntp_incident_stats
@@ -66,13 +67,15 @@
   when: ntp_diff.changed
   tags:
     - drift_alert
+# Set stats for NTP incident ticket number and sys_id for the next template in the workflow
 
-- name: Print NTP incident stats!!!!!!!!!!!!!!!!!!
+- name: Print NTP incident stats
   ansible.builtin.debug:
     msg: "The sys_id is {{ ntp_incident_stats.ansible_stats.data.ntp_incident_sys_id }}"
   when: ntp_diff.changed
   tags:
     - drift_alert
+# Print out the NTP incident sys_id for verification
 
 - name: Runs when updating an incident
   tags:
