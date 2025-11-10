@@ -4,8 +4,8 @@
   gather_facts: false
   vars:
    resource: 
-     - logging_global
      - ntp_global
+     - logging_global
      - snmp_server
 
   tasks:

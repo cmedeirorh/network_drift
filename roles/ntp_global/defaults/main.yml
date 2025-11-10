@@ -10,9 +10,5 @@ update_incident_incident_state: 6
 
 
 update_incident_close_code: "Solved Remotely (Permanently)"
-#
-# Variable set at the workflow template
-# ticket_number: ''
-#
-# Credential Types needed for this role
-# ServiceNow ITSM Credential - This is a Custom Credential 
+
+slack_bot_token: "xoxb-123456789012-XXXXXXXXXXXXXXXXXXXXXXXX"
