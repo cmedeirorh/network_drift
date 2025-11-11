@@ -4,7 +4,7 @@
   connection: local
   gather_facts: false 
   vars_files:
-    - ../files/network_drift_vars.yml
+    - ./files/network_drift_vars.yml
 
   tasks:
     - name: We're making templates!!
