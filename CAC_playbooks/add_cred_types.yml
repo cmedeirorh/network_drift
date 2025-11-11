@@ -14,8 +14,8 @@
         name: "{{ item.name }}"
         description: "{{ item.description }}"
         kind: net
-        inputs: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.inputs) | from_yaml }}"
-        injectors: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.injectors) | from_yaml }}"
+        inputs: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.inputs) | from_json }}"
+        injectors: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.injectors) | from_json }}"
         state: "{{ state }}"
         validate_certs: false
       loop: "{{ cred_types }}"
