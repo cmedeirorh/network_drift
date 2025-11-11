@@ -3,7 +3,7 @@ drift:
 - template_name: Apply Golden Config
   organization: Red Hat network organization
   inventory: 'Workshop Inventory'
-  project: network_drift
+  project: 'Network Drift'
   playbook: drift.yml
   extra_vars: 
     check_mode: true
@@ -16,7 +16,7 @@ drift:
 - template_name: Drift detect
   organization: Red Hat network organization
   inventory: 'Workshop Inventory'
-  project: network_drift
+  project: 'Network Drift'
   playbook: drift.yml
   extra_vars: 
     check_mode: true
@@ -29,7 +29,7 @@ drift:
 - template_name: Push Config
   organization: Red Hat network organization
   inventory: 'Workshop Inventory'
-  project: network_drift
+  project: 'Network Drift'
   playbook: push_config.yml
   extra_vars: 
     check_mode: false
