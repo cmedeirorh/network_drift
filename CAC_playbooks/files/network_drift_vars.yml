@@ -18,6 +18,7 @@ drift:
   inventory: 'Workshop Inventory'
   project: 'Network Drift'
   playbook: drift.yml
+  execution_environment: network_drift:.02
   extra_vars: 
     check_mode: true
     state: overridden  
@@ -31,6 +32,7 @@ drift:
   inventory: 'Workshop Inventory'
   project: 'Network Drift'
   playbook: push_config.yml
+  execution_environment: network_drift:.02
   extra_vars: 
     check_mode: false
     state: overridden 
