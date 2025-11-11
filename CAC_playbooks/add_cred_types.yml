@@ -3,8 +3,9 @@
   hosts: localhost
   connection: local
   gather_facts: false
+
   vars_files:
-    - ./files/cred_types_vars.yml
+    - "{{ playbook_dir }}/files/cred_types_vars.yml"
 
   tasks:
     - name: creating custom cred_type
@@ -13,10 +14,8 @@
         name: "{{ item.name }}"
         description: "{{ item.description }}"
         kind: net
-        inputs: "{{ lookup('file', '{{ item.inputs }}') }}"
-        injectors: "{{ lookup('file', '{{ item.injectors }}') }}"
+        inputs: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.inputs) | from_yaml }}"
+        injectors: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.injectors) | from_yaml }}"
         state: "{{ state }}"
         validate_certs: false
       loop: "{{ cred_types }}"
-...
-# This one playbook is in the same directory as the files directory

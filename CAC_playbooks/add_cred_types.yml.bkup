@@ -1,0 +1,21 @@
+---
+- name: Adding a custom credential_type
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - ./files/cred_types_vars.yml
+
+  tasks:
+    - name: creating custom cred_type
+      ansible.controller.credential_type:
+        controller_host: "{{ controller_ip }}"
+        name: "{{ item.name }}"
+        description: "{{ item.description }}"
+        kind: net
+        inputs: "{{ lookup('file', '{{ item.inputs }}') }}"
+        injectors: "{{ lookup('file', '{{ item.injectors }}') }}"
+        state: "{{ state }}"
+        validate_certs: false
+      loop: "{{ cred_types }}"
+...
