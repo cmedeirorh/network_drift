@@ -16,7 +16,7 @@
         inventory: "{{ item.inventory }}"
         project: "{{ item.project }}"
         playbook: "{{ item.playbook }}"
-        execution_environment: "{{ item.execution_environment }}"
+        #execution_environment: "{{ item.execution_environment }}"
         extra_vars: "{{ item.extra_vars }}"
         credentials: "{{ item.credentials }}"
           #- linux_cred
