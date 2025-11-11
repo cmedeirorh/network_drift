@@ -1,7 +1,7 @@
 ---
 drift: 
 - template_name: Apply Golden Config
-  organization: Default
+  organization: Red Hat network organization
   inventory: 'Workshop Inventory'
   project: network_drift
   playbook: drift.yml
@@ -14,7 +14,7 @@ drift:
     - ServiceNOW
 
 - template_name: Drift detect
-  organization: Default
+  organization: Red Hat network organization
   inventory: 'Workshop Inventory'
   project: network_drift
   playbook: drift.yml
@@ -27,7 +27,7 @@ drift:
     - ServiceNOW
 
 - template_name: Push Config
-  organization: Default
+  organization: Red Hat network organization
   inventory: 'Workshop Inventory'
   project: network_drift
   playbook: push_config.yml
