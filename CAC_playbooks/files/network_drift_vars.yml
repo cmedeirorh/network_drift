@@ -35,9 +35,9 @@ drift:
     check_mode: false
     state: overridden 
     diffs: false 
-    ServiceNow incident number: {{ create_incident_ticket }}
-    vm_my_job_id: '{{ tower_job_id }}'
-    Message: {{ vm_my_error }}
+    # ServiceNow incident number: {{ create_incident_ticket }}
+    # vm_my_job_id: '{{ tower_job_id }}'
+    # Message: {{ vm_my_error }}
   credentials: 
     - 'Workshop Credential'
     - ServiceNOW
