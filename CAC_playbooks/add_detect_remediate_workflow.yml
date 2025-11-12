@@ -1,6 +1,13 @@
-- name: Create a workflow job template
-  workflow_job_template:
-    controller_host: "{{ controller_ip }}"
-    name: example-workflow
-    description: created by Ansible
-    organization: Red Hat network organization
+--- 
+- name: adding Network Drift workflow
+  hosts: localhost
+  connection: local
+  gather_facts: false 
+
+  tasks:
+    - name: Create a workflow job template
+      workflow_job_template:
+        controller_host: "{{ controller_ip }}"
+        name: example-workflow
+        description: created by Ansible
+        organization: Red Hat network organization
