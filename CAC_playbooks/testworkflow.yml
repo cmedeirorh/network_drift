@@ -32,7 +32,7 @@
     - name: Ensure Workflow Approval Template exists
       workflow_job_template_node:
         identifier: "{{ approval_template_name }}"
-        #name: "{{ approval_jt_name }}"
+        name: "{{ workflow_name }}"
         organization: "{{ organization }}"
         description: "Manual checkpoint before pushing remediations"
         timeout: 86400        # 24h; adjust to taste
