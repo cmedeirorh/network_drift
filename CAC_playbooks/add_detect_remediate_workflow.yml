@@ -12,8 +12,8 @@
         description: created by Ansible
         organization: Red Hat network organization
         related:
-        workflow_nodes:
-        -   identifier: 'Drift Detect'
-            related:
-              success_nodes:
-              -   identifier: 'Push Config'
+          workflow_nodes:
+          -   identifier: 'Drift Detect'
+              related:
+                success_nodes:
+                -   identifier: 'Push Config'
