@@ -30,7 +30,7 @@
     #     CONTROLLER_VERIFY_SSL: "{{ controller_verify_ssl | bool }}"
 
     - name: Ensure Workflow Approval Template exists
-      workflow_approval:
+      workflow_approval_template:
         name: "{{ approval_template_name }}"
         organization: "{{ organization }}"
         description: "Manual checkpoint before pushing remediations"
