@@ -37,7 +37,7 @@
           timeout: 86400        # 24h; adjust to taste
         organization: "{{ organization }}"
         description: "Manual checkpoint before pushing remediations"
-        workflow: "{{ workflow_name }}"
+        workflow_job_template: "{{ workflow_name }}"
 
     # Create/update the Workflow Job Template using a simple node schema.
     # Edge types are encoded by listing child nodes under always/success/failure.
