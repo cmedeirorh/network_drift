@@ -1,0 +1,6 @@
+- name: Create a workflow job template
+  workflow_job_template:
+    controller_host: "{{ controller_ip }}"
+    name: example-workflow
+    description: created by Ansible
+    organization: Red Hat network organization
