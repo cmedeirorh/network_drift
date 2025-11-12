@@ -7,7 +7,7 @@
     - ./files/network_drift_vars.yml
 
   tasks:
-    - name: We're making templates!!
+    - name: Making the workflow template now...
       ansible.controller.job_template:
         controller_host: "{{ controller_ip }}"
         name: "{{ item.template_name }}"
