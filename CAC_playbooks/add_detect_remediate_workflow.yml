@@ -6,7 +6,7 @@
 
   tasks:
     - name: Create a workflow job template
-      workflow_job_template:
+      ansible.controller.workflow_job_template:
         controller_host: "{{ controller_ip }}"
         name: example-workflow
         description: created by Ansible
