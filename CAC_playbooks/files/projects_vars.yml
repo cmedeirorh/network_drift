@@ -1,5 +1,5 @@
 projects:
 - project_name: Net Collections
   description: Various network automation playbooks
-  organization: Network
+  organization: Red Hat network organization
   scm_url: https://gitlab.com/mlowcher/net_collections.git
