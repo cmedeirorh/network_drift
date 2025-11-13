@@ -58,13 +58,17 @@
             ansible_connection: network_cli
             ansible_become: true
             ansible_become_method: enable
+        - group_name: juniper
+          variables:
+            ansible_network_os: junipernetworks.junos.junos
+            ansible_connection: netconf
 
-    - name: Disable host rtr3 from inventory
+    - name: Enable host rtr3 from inventory
       ansible.controller.host:
         controller_host: "{{ controller_host }}"
         inventory: "{{ new_inventory }}"
         name: rtr3
-        enabled: false
+        enabled: true
         validate_certs: "{{ validate_certs }}"
         state: present
 ...
