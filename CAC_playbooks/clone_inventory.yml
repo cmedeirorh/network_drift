@@ -8,7 +8,7 @@
   vars:
     controller_host: "{{ controller_ip }}"
     source_inventory: "Workshop Inventory"
-    new_inventory: "Network Drift Inventory"
+    new_inventory: "Network Drift2 Inventory"
     organization: "Red Hat network organization"
     validate_certs: false
 
@@ -58,5 +58,14 @@
             ansible_connection: network_cli
             ansible_become: true
             ansible_become_method: enable
+
+    - name: Disable host rtr3 from inventory
+      ansible.controller.host:
+        controller_host: "{{ controller_host }}"
+        inventory: "{{ new_inventory }}"
+        name: rtr3
+        enabled: false
+        validate_certs: "{{ validate_certs }}"
+        state: present
 ...
 # Make a copy of the Workshop Inventory and customize it for Network Drift use case.
