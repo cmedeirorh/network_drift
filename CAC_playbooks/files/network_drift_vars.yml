@@ -1,21 +1,32 @@
 ---
 drift: 
-- template_name: Apply Golden Config
+
+- template_name: Network Demo - Clone Inventory
   organization: Red Hat network organization
   inventory: 'Workshop Inventory'
   project: 'Network Drift'
-  playbook: drift.yml
+  playbook: clone_inventory.yml
+  #execution_environment: 'network_drift'
   extra_vars: 
-    check_mode: true
-    state: overridden  
-    diffs: true
+    state: present
   credentials: 
-    - 'Workshop Credential'
-    - ServiceNOW
+    - 'Controller Credential'
+
+- name: Create execution environment for Network Drift
+  organization: Red Hat network organization
+  inventory: 'Network Drift'
+  project: 'Network Drift'
+  playbook: create_ee.yml
+  #execution_environment: 'network_drift'
+  extra_vars: 
+    ee_name: network_drift
+    base_image: 'quay.io/ansible/network-ee:02'
+  credentials: 
+    - 'Controller Credential'
 
 - template_name: Drift detect
   organization: Red Hat network organization
-  inventory: 'Workshop Inventory'
+  inventory: 'Network Drift'
   project: 'Network Drift'
   playbook: drift.yml
   #execution_environment: 'network_drift'
@@ -23,13 +34,14 @@ drift:
     check_mode: true
     state: overridden  
     diffs: true
+    skip_tag: patch
   credentials: 
     - 'Workshop Credential'
     - ServiceNOW
 
 - template_name: Push Config
   organization: Red Hat network organization
-  inventory: 'Workshop Inventory'
+  inventory: 'Network Drift'
   project: 'Network Drift'
   playbook: push_config.yml
   #execution_environment: 'network_drift'
@@ -37,9 +49,7 @@ drift:
     check_mode: false
     state: overridden 
     diffs: false 
-    # ServiceNow incident number: {{ create_incident_ticket }}
-    # vm_my_job_id: '{{ tower_job_id }}'
-    # Message: {{ vm_my_error }}
+    skip_tag: drift_alert
   credentials: 
     - 'Workshop Credential'
     - ServiceNOW

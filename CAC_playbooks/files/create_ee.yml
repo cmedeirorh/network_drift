@@ -1,0 +1,15 @@
+---
+- name: adding 'quay.io/ansible/network-ee:02' execution environment
+  hosts: localhost
+  connection: local
+  gather_facts: false 
+
+  tasks:
+    - name: Create execution environment
+      ansible.controller.execution_environment:
+        controller_host: "{{ controller_ip }}"
+        name: "network_drift-ee2"
+        image: "quay.io/ansible/network-ee:02"
+        organization: "Red Hat network organization"
+        state: present
+        validate_certs: false
