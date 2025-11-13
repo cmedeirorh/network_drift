@@ -16,7 +16,7 @@ drift:
   organization: Red Hat network organization
   inventory: 'Network Drift'
   project: 'Network Drift'
-  playbook: create_ee.yml
+  playbook: CAC_playbooks/create_ee.yml
   #execution_environment: 'network_drift'
   extra_vars: 
     ee_name: network_drift
