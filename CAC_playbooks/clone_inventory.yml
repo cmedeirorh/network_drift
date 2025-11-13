@@ -18,7 +18,7 @@
         controller_host: "{{ controller_host }}"
         name: "{{ new_inventory }}"
         organization: "{{ organization }}"
-        copy_from:: "{{ source_inventory }}"
+        copy_from: "{{ source_inventory }}"
         validate_certs: "{{ validate_certs }}"
         state: present
 
