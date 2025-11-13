@@ -1,4 +1,5 @@
-- project_name: Network Drift
-  description: 
+projects:
+- project_name: Net Collections
+  description: Various network automation playbooks
   organization: Network
-  scm_url: https://gitlab.com/mlowcher/network_drift.git
+  scm_url: https://gitlab.com/mlowcher/net_collections.git
