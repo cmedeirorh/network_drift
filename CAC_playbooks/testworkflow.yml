@@ -6,10 +6,6 @@
     - ansible.controller
 
   vars:
-  #   controller_host: "https://aap.example.com"
-  #   controller_username: "admin"
-  #   controller_password: "redhat"
-  #   controller_verify_ssl: false
 
     organization: "Red Hat network organization"
 
@@ -22,12 +18,6 @@
     workflow_name: "Network Drift Remediation"
 
   tasks:
-    # - name: Set Controller connection (env vars works best with these modules)
-    #   ansible.builtin.set_environment:
-    #     CONTROLLER_HOST: "{{ controller_host }}"
-    #     CONTROLLER_USERNAME: "{{ controller_username }}"
-    #     CONTROLLER_PASSWORD: "{{ controller_password }}"
-    #     CONTROLLER_VERIFY_SSL: "{{ controller_verify_ssl | bool }}"
 
     - name: Ensure Workflow Approval Template exists
       workflow_job_template_node:
