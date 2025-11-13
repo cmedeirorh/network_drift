@@ -62,14 +62,5 @@
           variables:
             ansible_network_os: junipernetworks.junos.junos
             ansible_connection: netconf
-
-    - name: Enable host rtr3 from inventory
-      ansible.controller.host:
-        controller_host: "{{ controller_host }}"
-        inventory: "{{ new_inventory }}"
-        name: rtr3
-        enabled: true
-        validate_certs: "{{ validate_certs }}"
-        state: present
 ...
 # Make a copy of the Workshop Inventory and customize it for Network Drift use case.
