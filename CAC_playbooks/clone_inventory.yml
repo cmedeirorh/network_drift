@@ -1,0 +1,40 @@
+---
+- name: Clone an existing Workshop Inventory 
+  hosts: localhost
+  gather_facts: false
+  collections:
+    - ansible.controller
+
+  vars:
+    controller_host: "{{ controller_ip }}"
+    source_inventory: "Workshop Inventory"
+    new_inventory: "Network Drift2 Inventory"
+    organization: "Red Hat network organization"
+    validate_certs: false
+
+  tasks:
+    - name: Clone inventory
+      ansible.controller.inventory:
+        controller_host: "{{ controller_host }}"
+        name: "{{ new_inventory }}"
+        organization: "{{ organization }}"
+        source_inventory: "{{ source_inventory }}"
+        validate_certs: "{{ validate_certs }}"
+        state: present
+
+    - name: Add host to cloned inventory
+      ansible.controller.host:
+        controller_host: "{{ controller_host }}"
+        inventory: "{{ new_inventory }}"
+        name: "{{ item.name }}"
+        description: "{{ item.description }}"
+        variables: "{{ item.variables | default({}) }}"
+        validate_certs: "{{ validate_certs }}"
+        state: present
+      loop:
+        - name: localhost
+          description: ansible controller itself
+          variables:
+            ansible_host: 127.0.0.1
+            ansible_connection: local
+            controller_ip: 127.0.0.1 
