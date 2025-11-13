@@ -1,5 +1,11 @@
 projects:
+
 - project_name: Net Collections
   description: Various network automation playbooks
   organization: Red Hat network organization
   scm_url: https://gitlab.com/mlowcher/net_collections.git
+
+- project_name: Network Drift
+  description: Playbooks for network drift demo
+  organization: Red Hat network organization
+  scm_url: https://gitlab.com/mlowcher/network_drift.git
