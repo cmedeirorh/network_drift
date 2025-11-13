@@ -3,7 +3,7 @@
   hosts: localhost
   gather_facts: true
   vars_files:
-    - ../projects_vars.yml
+    - ./files/projects_vars.yml
 
   tasks:
 
