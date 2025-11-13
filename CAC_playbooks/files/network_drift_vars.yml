@@ -12,7 +12,7 @@ drift:
   credentials: 
     - 'Controller Credential'
 
-- name: Create execution environment for Network Drift
+- template_name: Create EE
   organization: Red Hat network organization
   inventory: 'Network Drift'
   project: 'Network Drift'
@@ -53,3 +53,14 @@ drift:
   credentials: 
     - 'Workshop Credential'
     - ServiceNOW
+
+-  template_name: Network - Gather facts
+   organization: Red Hat network organization
+   inventory: 'Workshop Inventory'
+   project: 'Net Collections'
+   playbook: all_vendor_facts.yml
+   #execution_environment: 'network_drift'
+   #extra_vars: 
+   credentials: 
+    - 'Workshop Credential'
+    - 'Controller Credential'
