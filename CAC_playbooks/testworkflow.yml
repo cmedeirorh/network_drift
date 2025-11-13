@@ -26,7 +26,7 @@
           name: "{{ approval_template_name }}"
           timeout: 86400        # 24h; adjust to taste
         organization: "{{ organization }}"
-        description: "Manual checkpoint before pushing remediations"
+        # description: "Manual checkpoint before pushing remediations"
         workflow: "{{ workflow_name }}"
 
     # Create/update the Workflow Job Template using a simple node schema.
