@@ -22,7 +22,7 @@
         validate_certs: "{{ validate_certs }}"
         state: present
 
-    - name: Add host to cloned inventory
+    - name: Add localhost to cloned inventory
       ansible.controller.host:
         controller_host: "{{ controller_host }}"
         inventory: "{{ new_inventory }}"
@@ -38,3 +38,20 @@
             ansible_host: 127.0.0.1
             ansible_connection: local
             controller_ip: 127.0.0.1 
+
+    - name: Change group vars for cisco and arista groups
+      ansible.controller.group:
+        controller_host: "{{ controller_host }}"
+        inventory: "{{ new_inventory }}"
+        name: "{{ item.group_name }}"
+        variables: "{{ item.variables }}"
+        validate_certs: "{{ validate_certs }}"
+        state: present
+      loop:
+        - group_name: cisco
+          variables:
+            ansible_network_os: cisco.ios.ios
+        - group_name: arista
+          variables:
+            ansible_network_os: arista.eos.eos
+...
