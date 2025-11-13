@@ -5,7 +5,7 @@ drift:
   organization: Red Hat network organization
   inventory: 'Workshop Inventory'
   project: 'Network Drift'
-  playbook: clone_inventory.yml
+  playbook: 3_clone_inventory.yml
   #execution_environment: 'network_drift'
   extra_vars: 
     state: present
@@ -16,7 +16,7 @@ drift:
   organization: Red Hat network organization
   inventory: 'Network Drift'
   project: 'Network Drift'
-  playbook: CAC_playbooks/create_ee.yml
+  playbook: CAC_playbooks/4_create_ee.yml
   #execution_environment: 'network_drift'
   extra_vars: 
     ee_name: network_drift
