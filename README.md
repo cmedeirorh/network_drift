@@ -37,6 +37,9 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute or
    Credentials - "Controller Credential" <br>
    Project - "Network Drift" <br>
    Execution Environment - "Default Execution Environment <br>
+   Playbooks - See below
+   Once you make the first template, you can make several copies and just change the playbook to run. <br>
+   The "Add ServicNOW credential" template will also need a vault credential attached to add your SNOW password.
 3. Change the username and password in the "registry.redhat.io credential" to use your credentials
 4. Add "controller_ip: FQDN of your AAP" to the localhost hostvars in the Demo inventory.
 
