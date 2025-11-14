@@ -36,6 +36,7 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute or
    Inventory - "Demo Inventory" <br>
    Credentials - "Controller Credential" <br>
    Project - "Network Drift" <br>
+   Execution Environment - "Default Execution Environment <br>
 3. Change the username and password in the "registry.redhat.io credential" to use your credentials
 4. Add "controller_ip: FQDN of your AAP" to the localhost hostvars in the Demo inventory.
 
