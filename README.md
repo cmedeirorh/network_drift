@@ -32,9 +32,10 @@ Deploy the Network Drift demo from CAC_playbooks
 
 1. Manually create a project in the your demo environment pointing to this repository.
 Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute organization"
-2. Create templates using the following playbooks. Using the following inputs.
-   Inventory - "Demo Inventory"
-   Credentials - 
+2. Create templates using the following playbooks. Using the following inputs. <br>
+   Inventory - "Demo Inventory" <br>
+   Credentials - "Controller Credential" <br>
+   Project - "Network Drift" <br>
 3. Change the username and password in the "registry.redhat.io credential" to use your credentials
 4. Add "controller_ip: FQDN of your AAP" to the localhost hostvars in the Demo inventory.
 
