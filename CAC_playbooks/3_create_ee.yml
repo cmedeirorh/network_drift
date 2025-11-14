@@ -9,7 +9,7 @@
       ansible.controller.execution_environment:
         controller_host: "{{ controller_ip }}"
         name: "network_drift execution environment"
-        image: "quay.io/ansible/network-ee:02"
+        image: "quay.io/locust61/network-ee:02"
         organization: "Red Hat network organization"
         state: present
         validate_certs: false
