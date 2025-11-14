@@ -33,7 +33,7 @@ Deploy the Network Drift demo from CAC_playbooks
 **The playbooks**
 
 [Create Projects](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/0_add_projects.yml?ref_type=heads "0_add_projects.yml") <br>
-[Create a ServiceNOW credential type](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/1_add_cred_types.yml?ref_type=heads"create_cmdb_relationship.yml") <br>
+[Create a ServiceNOW credential type](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/1_add_cred_types.yml?ref_type=heads) <br>
 [Create incident ticket](https://github.com/ericcames/aap.dailydemo.windows/blob/main/playbooks/servicenow/incident_create.yml "incident_create.yml") <br>
 [Update requested item ticket](https://github.com/ericcames/aap.dailydemo.windows/blob/main/playbooks/servicenow/update_sn_req_itm.yml "update_sn_req_itm.yml") <br>
 
