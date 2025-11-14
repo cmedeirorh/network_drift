@@ -8,7 +8,7 @@
     - "{{ playbook_dir }}/files/cred_types_vars.yml"
 
   tasks:
-    - name: creating custom cred_type
+    - name: creating ServiceNOW cred_type
       ansible.controller.credential_type:
         controller_host: "{{ controller_ip }}"
         name: "{{ item.name }}"
