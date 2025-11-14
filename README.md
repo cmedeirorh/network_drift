@@ -49,7 +49,7 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat network or
 [Create Credentials](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/1_add_credentials.yml?ref_type=heads "1_add_servicenow_credential.yml") <br>
 [Clone Inventory](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/2_clone_inventory.yml?ref_type=heads "2_clone_inventory.yml") <br>
 [Create network-ee](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/3_create_ee.yml?ref_type=heads "3_create_ee.yml") <br>
-[Add Network Drift templates](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/3_create_ee.yml?ref_type=heads "4_add_network_drift_templates.yml") <br>
+[Add Network Drift templates](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/4_add_network_drift_templates.yml?ref_type=heads "4_add_network_drift_templates.yml") <br>
 
 
 ServiceNow credential<br>
