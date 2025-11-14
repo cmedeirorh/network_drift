@@ -5,7 +5,7 @@ The demo includes a workflow that checks for network drift by comparing running 
 
 Notes
 =========
-1. Playbook in the CAC_playbooks directory will set up the Network Drift demo. Run the playbooks in numerical order. 1-5.
+1. Playbook in the CAC_playbooks directory will set up the Network Drift demo. Run the playbooks in numerical order. 1-3.
 2. This demo and Config-as-Code works with RHPDS "Network Workshop"
 3. This demo includes integration with ServiceNow.
 
