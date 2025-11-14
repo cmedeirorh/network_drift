@@ -11,7 +11,7 @@ Notes
 
 Day 0 - Configuration as code (CAC) a repeatable build process for this demo
 =========
-Configuration as code give you an easy way to recover/move your ansible related artifacts to a new platform.  That includes your hardcoded credentials.  The hardcoded credentials can be safely vaulted in an ansible vault file.  Check out the vault-example.yml to setup your vault.yml. 
+Configuration as code give you an easy way to recover/move your ansible related artifacts to a new platform.  That includes your hardcoded credentials.  The hardcoded credentials can be safely vaulted in an ansible vault file.  Check out the files/vault-example.yml to setup your vault.yml. 
 
 [Using a remote vault file](https://github.com/ericcames/aap.dailydemo.windows/blob/main/playbooks/setup_demo.yml "Setup - Windows Daily Demo - CAC")<br>
 
@@ -27,10 +27,8 @@ remote_vault: >-
 
 ```
 
-Day 1 - Run workflow for the Windows Daily Demo
+Deploy the Network Drift demo from CAC_playbooks
 =========
-
-![alt text](https://github.com/ericcames/aap.dailydemo.windows/blob/main/images/windowswf.png "Start of workflow")
 
 **The playbooks**
 
