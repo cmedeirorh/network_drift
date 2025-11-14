@@ -26,7 +26,7 @@ drift:
 
 - template_name: Drift detect
   organization: Red Hat network organization
-  inventory: 'Network Drift'
+  inventory: 'Network Drift Inventory'
   project: 'Network Drift'
   playbook: drift.yml
   #execution_environment: 'network_drift'
@@ -41,7 +41,7 @@ drift:
 
 - template_name: Push Config
   organization: Red Hat network organization
-  inventory: 'Network Drift'
+  inventory: 'Network Drift Inventory'
   project: 'Network Drift'
   playbook: push_config.yml
   #execution_environment: 'network_drift'
