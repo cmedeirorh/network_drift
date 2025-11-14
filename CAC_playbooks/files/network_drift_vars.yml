@@ -1,28 +1,28 @@
 ---
 drift: 
 
-- template_name: Network Demo - Clone Inventory
-  organization: Red Hat network organization
-  inventory: 'Workshop Inventory'
-  project: 'Network Drift'
-  playbook: 3_clone_inventory.yml
-  #execution_environment: 'network_drift'
-  extra_vars: 
-    state: present
-  credentials: 
-    - 'Controller Credential'
+# - template_name: Network Demo - Clone Inventory
+#   organization: Red Hat network organization
+#   inventory: 'Workshop Inventory'
+#   project: 'Network Drift'
+#   playbook: 3_clone_inventory.yml
+#   #execution_environment: 'network_drift'
+#   extra_vars: 
+#     state: present
+#   credentials: 
+#     - 'Controller Credential'
 
-- template_name: Create EE
-  organization: Red Hat network organization
-  inventory: 'Network Drift'
-  project: 'Network Drift'
-  playbook: CAC_playbooks/4_create_ee.yml
-  #execution_environment: 'network_drift'
-  extra_vars: 
-    ee_name: network_drift
-    base_image: 'quay.io/ansible/network-ee:02'
-  credentials: 
-    - 'Controller Credential'
+# - template_name: Create EE
+#   organization: Red Hat network organization
+#   inventory: 'Network Drift'
+#   project: 'Network Drift'
+#   playbook: CAC_playbooks/4_create_ee.yml
+#   #execution_environment: 'network_drift'
+#   extra_vars: 
+#     ee_name: network_drift
+#     base_image: 'quay.io/ansible/network-ee:02'
+#   credentials: 
+#     - 'Controller Credential'
 
 - template_name: Drift detect
   organization: Red Hat network organization
@@ -54,13 +54,13 @@ drift:
     - 'Workshop Credential'
     - ServiceNOW
 
--  template_name: Network - Gather facts
-   organization: Red Hat network organization
-   inventory: 'Workshop Inventory'
-   project: 'Net Collections'
-   playbook: all_vendor_facts.yml
-   #execution_environment: 'network_drift'
-   #extra_vars: 
-   credentials: 
-    - 'Workshop Credential'
-    - 'Controller Credential'
+# -  template_name: Network - Gather facts
+#    organization: Red Hat network organization
+#    inventory: 'Workshop Inventory'
+#    project: 'Net Collections'
+#    playbook: all_vendor_facts.yml
+#    #execution_environment: 'network_drift'
+#    #extra_vars: 
+#    credentials: 
+#     - 'Workshop Credential'
+#     - 'Controller Credential'
