@@ -25,6 +25,7 @@
   when: snmp_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: create servicenow ticket for snmp drift
   register: snmp_incident 
@@ -40,6 +41,7 @@
   when: snmp_diff.changed
   tags:
     - drift_alert
+    - update_incident
   delegate_to: localhost
 
 # - name: Print snmp incident results
@@ -55,6 +57,7 @@
   when: snmp_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: Set snmp incident ticket number stat and sys_id
   register: snmp_incident_stats
@@ -73,6 +76,7 @@
   when: snmp_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: Runs when updating an incident
   tags:
@@ -111,3 +115,5 @@
       when: snmp_diff.changed
       tags:
         - patch
+        - update_incident
+# Update the snmp incident with work notes and change state to resolved/closed

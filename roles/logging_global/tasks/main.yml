@@ -25,6 +25,7 @@
   when: logging_global_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: create servicenow ticket for logging_global drift
   register: logging_global_incident 
@@ -40,6 +41,7 @@
   when: logging_global_diff.changed
   tags:
     - drift_alert
+    - update_incident
   delegate_to: localhost
 
 # - name: Print logging_global incident results
@@ -55,6 +57,7 @@
   when: logging_global_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: Set logging_global incident ticket number stat and sys_id
   register: logging_global_incident_stats
@@ -66,6 +69,7 @@
   when: logging_global_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: Print logging_global incident stats!!!!!!!!!!!!!!!!!!
   ansible.builtin.debug:
@@ -73,6 +77,7 @@
   when: logging_global_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: Runs when updating an incident
   tags:
@@ -95,6 +100,7 @@
       when: logging_global_diff.changed
       tags:
         - patch 
+        - update_incident
       servicenow.itsm.api:
         action: patch
         resource: incident

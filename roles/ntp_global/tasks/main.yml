@@ -25,6 +25,7 @@
   when: ntp_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: create servicenow ticket for ntp_global drift
   register: ntp_incident 
