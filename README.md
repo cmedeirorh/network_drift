@@ -31,6 +31,7 @@ Deploy the Network Drift demo from CAC_playbooks
 =========
 
 Manually create a project in the your demo environment pointing to this repository.
+Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute organization"
 
 **The playbooks**
 
