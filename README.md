@@ -30,8 +30,9 @@ remote_vault: >-
 Deploy the Network Drift demo from CAC_playbooks
 =========
 
-Manually create a project in the your demo environment pointing to this repository.
+1. Manually create a project in the your demo environment pointing to this repository.
 Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute organization"
+2. Create templates using the following playbooks
 
 **The playbooks**
 
