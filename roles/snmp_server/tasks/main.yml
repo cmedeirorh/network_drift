@@ -69,6 +69,7 @@
   when: snmp_diff.changed
   tags:
     - drift_alert
+    - update_incident
 
 - name: Print snmp incident stats!!!!!!!!!!!!!!!!!!
   ansible.builtin.debug:
@@ -100,6 +101,7 @@
       when: snmp_diff.changed
       tags:
         - patch 
+        - update_incident
       servicenow.itsm.api:
         action: patch
         resource: incident
