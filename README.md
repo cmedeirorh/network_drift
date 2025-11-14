@@ -1,6 +1,6 @@
 Ansible Automation Platform Network Drift Demo
 =========
-This repository includes Config-as-code to build the network drift demo on the Network Workshop lab found it demo.redhat.com.
+This repository includes Config-as-code to build the network drift demo on the Network Workshop lab found in demo.redhat.com.
 The demo includes a workflow that checks for network drift by comparing running configurations against a Source of Truth in this repository housed in the hostvars of each managed device.
 
 Notes
@@ -13,16 +13,18 @@ Day 0 - Configuration as code (CAC) a repeatable build process for this demo
 =========
 Configuration as code give you an easy way to recover/move your ansible related artifacts to a new platform.  That includes your hardcoded credentials.  The hardcoded credentials can be safely vaulted in an ansible vault file.  Check out the vault-example.yml to setup your vault.yml. 
 
-[Setup - Windows Daily Demo - CAC](https://github.com/ericcames/aap.dailydemo.windows/blob/main/playbooks/setup_demo.yml "Setup - Windows Daily Demo - CAC")<br>
+[Using a remote vault file](https://github.com/ericcames/aap.dailydemo.windows/blob/main/playbooks/setup_demo.yml "Setup - Windows Daily Demo - CAC")<br>
 
-Variables used in the setup template
+Store your vault in another repository
 ```
 timezone_id: America/Phoenix
-my_vault: Eric Ames
-my_remote_vault: >-
+vault.yml: Eric Ames
+remote_vault: >-
   https://raw.githubusercontent.com/ericcames/sourcefiles/refs/heads/main/vault_ames.yml
-my_remote_ssh_pub_key: >-
-  https://raw.githubusercontent.com/ericcames/sourcefiles/refs/heads/main/id_rsa.pub
+vault.yml: Mark Lowcher
+remote_vault: >-
+  https://gitlab.com/mlowcher/ansible_controller/-/raw/main/vault?ref_type=heads
+
 ```
 
 Day 1 - Run workflow for the Windows Daily Demo
