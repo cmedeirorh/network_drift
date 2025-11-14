@@ -39,7 +39,7 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute or
    Execution Environment - "Default Execution Environment <br>
    Playbooks - See below
    Once you make the first template, you can make several copies and just change the playbook to run. <br>
-   The "Add ServicNOW credential" template will also need a vault credential attached to add your SNOW password.
+   The "Create ServiceNOW credential" template will also need a vault credential attached to add your SNOW password.
 3. Change the username and password in the "registry.redhat.io credential" to use your credentials
 4. Add "controller_ip: FQDN of your AAP" to the localhost hostvars in the Demo inventory.
 
@@ -49,7 +49,7 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute or
 [Create ServiceNOW credential](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/2_add_credentials.yml?ref_type=heads "2_add_credentials.yml") <br>
 [Clone Inventory](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/3_clone_inventory.yml?ref_type=heads "3_clone_inventory.yml") <br>
 [Create network-ee](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/4_create_ee.yml?ref_type=heads "4_create_ee.yml") <br>
-[Add CAC templates](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/5_add_network_drift_templates.yml?ref_type=heads "5_add_network_drift_templates.yml") <br>
+[Add Drift Detect and Push Config templates](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/5_add_network_drift_templates.yml?ref_type=heads "5_add_network_drift_templates.yml") <br>
 
 ServiceNow credential<br>
 Input configuration
