@@ -41,7 +41,7 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat network or
    Project - "Network Drift" <br>
    Execution Environment - "Default Execution Environment <br>
    Playbooks - See below
-   Once you make the first template, you can make two copies and just change the name and the playbooks to run. <br>
+   Once you make the first template, you can make 3 copies and just change the name and the playbooks to run. <br>
    
 
 **The playbooks**
