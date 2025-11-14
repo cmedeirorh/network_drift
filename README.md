@@ -8,6 +8,7 @@ Notes
 1. Playbook in the CAC_playbooks directory will set up the Network Drift demo. Run the playbooks in numerical order. 1-5.
 2. This demo and Config-as-Code works with RHPDS "Network Workshop"
 3. This demo includes integration with ServiceNow.
+4. Change the username and password in the "registry.redhat.io credential" to use your credentials
 
 Day 0 - Configuration as code (CAC) a repeatable build process for this demo
 =========
