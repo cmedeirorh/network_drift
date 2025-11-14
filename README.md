@@ -8,7 +8,6 @@ Notes
 1. Playbook in the CAC_playbooks directory will set up the Network Drift demo. Run the playbooks in numerical order. 1-5.
 2. This demo and Config-as-Code works with RHPDS "Network Workshop"
 3. This demo includes integration with ServiceNow.
-4. Change the username and password in the "registry.redhat.io credential" to use your credentials
 
 Day 0 - Configuration as code (CAC) a repeatable build process for this demo
 =========
@@ -33,7 +32,11 @@ Deploy the Network Drift demo from CAC_playbooks
 
 1. Manually create a project in the your demo environment pointing to this repository.
 Be sure to name it "Network Drift" and choose "Organization" "Red Hat compute organization"
-2. Create templates using the following playbooks
+2. Create templates using the following playbooks. Using the following inputs.
+   Inventory - "Demo Inventory"
+   Credentials - 
+3. Change the username and password in the "registry.redhat.io credential" to use your credentials
+4. Add "controller_ip: localhost" to the localhost hostvars in the Demo inventory.
 
 **The playbooks**
 
