@@ -5,7 +5,7 @@ The demo includes a workflow that checks for network drift by comparing running 
 
 Notes
 =========
-1. Playbook in the CAC_playbooks directory will set up the Network Drift demo. Run the playbooks in numerical order. 0-5.
+1. Playbook in the CAC_playbooks directory will set up the Network Drift demo. Run the playbooks in numerical order. 1-5.
 2. This demo and Config-as-Code works with RHPDS "Network Workshop"
 3. This demo includes integration with ServiceNow.
 
@@ -30,9 +30,10 @@ remote_vault: >-
 Deploy the Network Drift demo from CAC_playbooks
 =========
 
+Manually create a project in the your demo environment pointing to this repository.
+
 **The playbooks**
 
-[Create Projects](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/0_add_projects.yml?ref_type=heads "0_add_projects.yml") <br>
 [Create a ServiceNOW credential type](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/1_add_cred_types.yml?ref_type=heads "1_add_cred_types.yml") <br>
 [Create ServiceNOW credential](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/2_add_credentials.yml?ref_type=heads "2_add_credentials.yml") <br>
 [Clone Inventory](https://gitlab.com/mlowcher/network_drift/-/blob/main/CAC_playbooks/3_clone_inventory.yml?ref_type=heads "3_clone_inventory.yml") <br>
