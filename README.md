@@ -42,6 +42,9 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat network or
    Execution Environment - "Default Execution Environment <br>
    Playbooks - See below
    Once you make the first template, you can make 3 copies and just change the name and the playbooks to run. <br>
+6. After running the templates, add "update_incident" as a skipped tag in the Push Config template. Run it to initially configure the switch/routers. After the inital run, remove the "update_incident" from skip_tags in the template.
+7. Create a "Network Drift and Remediation workflow. It will run the "Drift Detect" template followed by a stop for approval, and then add the Push Config template.
+8. ssh into the routers and make changed to ntp, global logging or snmp. Then run the workflow, it will detect the deviation from the host_vars in the repository and creating a ServiceNOW incident for each deviation. Look at the Incidents in Servicenow and it will tell you which AAP job_id to look at to see the violations. When ready go to Automation Execution -> Administration - Workflow Approvals and approve the workflow. It will then fix the issue and add a comment to each incident ticket stating what commands were run to remediate the drift.
    
 
 **The playbooks**
