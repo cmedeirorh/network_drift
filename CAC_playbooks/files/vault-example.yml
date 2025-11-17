@@ -1,1 +1,3 @@
 snow_pass: "your_servicenow_password_here"
+redhat_registry_user: "your_container_registry_username"
+redhat_registry_pass: "your_container_registry_pass"
