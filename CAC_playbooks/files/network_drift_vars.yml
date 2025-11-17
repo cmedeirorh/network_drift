@@ -29,12 +29,13 @@ drift:
   inventory: 'Network Drift Inventory'
   project: 'Network Drift'
   playbook: drift.yml
-  #execution_environment: 'network_drift'
+  skip_tags: 
+    - patch
+  execution_environment: 'network_drift'
   extra_vars: 
     check_mode: true
     state: overridden  
     diffs: true
-    skip_tag: patch
   credentials: 
     - 'Workshop Credential'
     - ServiceNOW
@@ -44,12 +45,13 @@ drift:
   inventory: 'Network Drift Inventory'
   project: 'Network Drift'
   playbook: push_config.yml
-  #execution_environment: 'network_drift'
+  skip_tags: 
+    - drift_alert
+  execution_environment: 'network_drift'
   extra_vars: 
     check_mode: false
     state: overridden 
     diffs: false 
-    skip_tag: drift_alert
   credentials: 
     - 'Workshop Credential'
     - ServiceNOW
