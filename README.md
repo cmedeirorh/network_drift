@@ -35,14 +35,13 @@ Be sure to name it "Network Drift" and choose "Organization" "Red Hat network or
 2. Manually create a vault credential
 3. Add "controller_ip: FQDN of your AAP" to the localhost hostvars in the Demo inventory.
 4. Change the username and password in the "registry.redhat.io credential" to use your credentials
-5. Create templates using the following playbooks. Using the following inputs. <br>
+5. Create a template named "Setup Network Drift". Using the "setup.yml" playbook. <br>
    Inventory - "Demo Inventory" <br>
    Credentials - "Controller Credential" and "vault"<br>
    Project - "Network Drift" <br>
    Execution Environment - "Default Execution Environment <br>
-   Playbooks - See below
-   Once you make the first template, you can make 3 copies and just change the name and the playbooks to run. <br>
-6. After running the templates, add "update_incident" as a skipped tag in the Push Config template and choose "network_drift execution environment" for the EE. Run it to initially to configure the switch/routers. After the inital run, remove the "update_incident" from skip_tags in the template and add "drift_alert" as a skipped tag. Go into the "Drift detect" template and add "patch" as a skipped tag.
+    <br>
+6. After running the Setup template, add "update_incident" as a skipped tag in the Push Config template and choose "network_drift execution environment" for the EE. Run it one time to configure the switch/routers. After the inital run, remove the "update_incident" from skip_tags in the template and add "drift_alert" as a skipped tag. Go into the "Drift detect" template and add "patch" as a skipped tag.
 7. Create a "Network Drift and Remediation workflow. It will run the "Drift Detect" template followed by a stop for approval, and then add the Push Config template.
 8. ssh into the routers and make changes to ntp, global logging or snmp. Then run the workflow, it will detect the deviation from the host_vars in the repository and creating a ServiceNOW incident for each deviation. Look at the Incidents in Servicenow and it will tell you which AAP job_id to look at to see the violations. When ready go to Automation Execution -> Administration - Workflow Approvals and approve the workflow. It will then fix the issue and add a comment to each incident ticket stating what commands were run to remediate the drift.
    
