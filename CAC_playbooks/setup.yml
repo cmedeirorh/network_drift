@@ -1,0 +1,119 @@
+---
+- name: Adding a project
+  hosts: localhost
+  gather_facts: true
+  vars_files:
+    - "{{ playbook_dir }}/files/projects_vars.yml"
+    - "{{ playbook_dir }}/files/cred_types_vars.yml"
+    - "{{ playbook_dir }}/files/vault.yml"
+    - "{{ playbook_dir }}/files/network_drift_vars.yml"
+    
+  vars:
+    controller_host: "{{ controller_ip }}"
+    source_inventory: "Workshop Inventory"
+    new_inventory: "Network Drift Inventory"
+    organization: "Red Hat network organization"
+    validate_certs: false
+
+
+  tasks:
+
+    - name: Add project
+      ansible.controller.project:
+        name: "{{ item.project_name }}"
+        controller_host: "{{ controller_ip }}"
+        description: "{{ item.description }}"
+        organization: "{{ item.organization }}"
+        scm_type: "git"
+        scm_url: "{{ item.scm_url }}"
+        scm_update_on_launch: false
+        state: present
+        validate_certs: false
+      loop: "{{ projects }}"
+
+    - name: creating ServiceNOW cred_type
+      ansible.controller.credential_type:
+        controller_host: "{{ controller_ip }}"
+        name: "{{ item.name }}"
+        description: "{{ item.description }}"
+        kind: net
+        inputs: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.inputs) | from_json }}"
+        injectors: "{{ lookup('file', playbook_dir ~ '/files/' ~ item.injectors) | from_json }}"
+        state: present
+        validate_certs: false
+      loop: "{{ cred_types }}"
+
+    - name: Add ServiceNOW credential
+      ansible.controller.credential:
+        controller_host: "{{ controller_ip }}"
+        name: ServiceNOW
+        description: Ansible generated ServiceNOW cred
+        organization: 'Red Hat network organization'
+        credential_type: ServiceNOW
+        inputs:
+          SN_HOST: https://ven07621.service-now.com/
+          SN_USERNAME: mlowcher
+          SN_PASSWORD: "{{ snow_pass }}"
+        validate_certs: false
+        state: present
+
+    - name: Create execution environment
+      ansible.controller.execution_environment:
+        controller_host: "{{ controller_ip }}"
+        name: "network_drift execution environment"
+        image: "quay.io/locust61/network-ee:02"
+        organization: "Red Hat network organization"
+        state: present
+        validate_certs: false
+
+    - name: Clone inventory
+      ansible.controller.inventory:
+        controller_host: "{{ controller_host }}"
+        name: "{{ new_inventory }}"
+        organization: "{{ organization }}"
+        copy_from: "{{ source_inventory }}"
+        validate_certs: "{{ validate_certs }}"
+        state: present
+
+    - name: Add localhost to cloned inventory
+      ansible.controller.host:
+        controller_host: "{{ controller_host }}"
+        inventory: "{{ new_inventory }}"
+        name: "{{ item.name }}"
+        description: "{{ item.description }}"
+        variables: "{{ item.variables | default({}) }}"
+        validate_certs: "{{ validate_certs }}"
+        state: present
+      loop:
+        - name: localhost
+          description: ansible controller itself
+          variables:
+            ansible_host: 127.0.0.1
+            ansible_connection: local
+            controller_ip: 127.0.0.1 
+
+    - name: Change group vars for cisco and arista groups
+      ansible.controller.group:
+        controller_host: "{{ controller_host }}"
+        inventory: "{{ new_inventory }}"
+        name: "{{ item.group_name }}"
+        variables: "{{ item.variables }}"
+        validate_certs: "{{ validate_certs }}"
+        state: present
+      loop:
+        - group_name: cisco
+          variables:
+            ansible_network_os: cisco.ios.ios
+            ansible_connection: network_cli
+        - group_name: arista
+          variables:
+            ansible_network_os: arista.eos.eos
+            ansible_connection: network_cli
+            ansible_become: true
+            ansible_become_method: enable
+        - group_name: juniper
+          variables:
+            ansible_network_os: junipernetworks.junos.junos
+            ansible_connection: netconf
+...
+# Make a copy of the Workshop Inventory and customize it for Network Drift use case.
