@@ -115,5 +115,23 @@
           variables:
             ansible_network_os: junipernetworks.junos.junos
             ansible_connection: netconf
+
+    - name: Making templates now...
+      ansible.controller.job_template:
+        controller_host: "{{ controller_ip }}"
+        name: "{{ item.template_name }}"
+        job_type: "run"
+        organization: "{{ item.organization }}"
+        inventory: "{{ item.inventory }}"
+        project: "{{ item.project }}"
+        playbook: "{{ item.playbook }}"
+        #execution_environment: "{{ item.execution_environment }}"
+        extra_vars: "{{ item.extra_vars }}"
+        credentials: "{{ item.credentials }}"
+        #- linux_cred
+        state: "present"
+        validate_certs: false
+      delegate_to: localhost
+      loop: "{{ drift }}"
 ...
 # Make a copy of the Workshop Inventory and customize it for Network Drift use case.
